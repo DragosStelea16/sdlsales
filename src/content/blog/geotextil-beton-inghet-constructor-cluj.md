@@ -1,5 +1,5 @@
 ---
-title: "Iarna a venit mai devreme. Cum a salvat un constructor din Cluj betonul de sute de mii de euro"
+title: "Iarna a venit mai devreme. Cum a salvat un constructor din Cluj betonul de zeci de mii de euro"
 summary: "Un mare constructor din Cluj avea nevoie urgentă de geotextil ca să-și protejeze betonul de îngheț. L-am livrat de pe o zi pe alta, iar materialele au fost salvate."
 date: 2026-12-12
 category: Povești de succes
@@ -14,7 +14,7 @@ Anul acesta iarna nu a mai așteptat calendarul. Primele nopți cu temperaturi s
 
 ## Problema: beton proaspăt și ger peste noapte
 
-Unul dintre marii constructori din Cluj avea pe șantier beton turnat de curând și materiale depozitate în aer liber. Prognoza anunța ger chiar din noaptea următoare. Betonul care îngheață înainte să facă priză își pierde din rezistență, iar o placă compromisă înseamnă demolare și refacere. Miza era de **sute de mii de euro** în materiale și manoperă, plus întârzieri pe tot proiectul.
+Unul dintre marii constructori din Cluj avea pe șantier beton turnat de curând și materiale depozitate în aer liber. Prognoza anunța ger chiar din noaptea următoare. Betonul care îngheață înainte să facă priză își pierde din rezistență, iar o placă compromisă înseamnă demolare și refacere. Miza era de **zeci de mii de euro** în materiale și manoperă, plus întârzieri pe tot proiectul.
 
 Aveau nevoie de un singur lucru, și aveau nevoie de el imediat: o cantitate mare de material de acoperire, livrat pe șantier înainte de lăsarea gerului.
 
@@ -24,7 +24,7 @@ Ne-au sunat, iar în aceeași zi aveau oferta. A doua zi, rolele de [geotextil M
 
 Geotextilul nețesut din poliester funcționează ca o pătură: reține căldura pe care betonul o degajă în timpul prizei, îl ferește de vânt și de pierderea bruscă de temperatură și nu se rupe când e tras, prins sau călcat pe șantier. Peste o folie, sau în mai multe straturi, protecția crește.
 
-> Rezultatul: betonul a făcut priză în condiții bune, iar materialele au rămas intacte. Clientul a evitat pierderi de sute de mii de euro.
+> Rezultatul: betonul a făcut priză în condiții bune, iar materialele au rămas intacte. Clientul a evitat pierderi de zeci de mii de euro.
 
 ## Ce am învățat: geotextilul face mai mult decât drenaj
 
