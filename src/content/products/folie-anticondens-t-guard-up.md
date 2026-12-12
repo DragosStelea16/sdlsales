@@ -21,6 +21,7 @@ specs:
 docs:
   - [Fișă tehnică T-GUARD UP 100 (PDF), /fise/T-GUARD-UP-100-fisa-tehnica.pdf]
   - [Fișă tehnică T-GUARD UP 150 (PDF), /fise/T-GUARD-UP-150-fisa-tehnica.pdf]
+price: "de la 25,91 €/rolă (75 m²) + TVA"
 order: 1
 ---
 T-GUARD UP se montează sub învelitoarea exterioară a acoperișului. Lasă vaporii de apă din interiorul clădirii să iasă, așa că umezeala nu se adună în termoizolație și în structura de lemn. În același timp oprește apa care vine din exterior: ploaie, zăpadă sau condens sub învelitoare.
@@ -35,7 +36,10 @@ Se folosește sub țiglă ceramică, țiglă de beton, tablă și alte învelito
 | Rezistență la sfâșiere (longitudinal / transversal) | 115 / 145 N | 130 / 150 N |
 | Tracțiune (longitudinal / transversal) | 200 / 120 N/50 mm | 210 / 190 N/50 mm |
 | Tracțiune după îmbătrânire (longitudinal / transversal) | 160 / 110 N/50 mm | 240 / 150 N/50 mm |
+| Preț pe rolă de 75 m² (fără TVA) | 25,91 € | 38,86 € |
 | Recomandată pentru | lucrări rezidențiale uzuale, cost controlat | suprafețe mari, manipulare intensă, siguranță în plus |
+
+O rolă are 1,5 m × 50 m = 75 m². Prețurile sunt în euro, fără TVA. Pentru cantități mari și transport cereți o ofertă.
 
 ## Montaj pe scurt
 
