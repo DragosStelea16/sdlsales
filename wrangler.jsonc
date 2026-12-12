@@ -3,12 +3,11 @@
   // Numele Worker-ului; trebuie să fie identic cu cel din dashboard-ul Cloudflare
   "name": "sdlsales-ro",
   "compatibility_date": "2026-10-01",
-  // Domeniile proprii. Scoate comentariul DUPĂ ce domeniul e activ în același cont Cloudflare;
-  // până atunci site-ul e servit la adresa sdlsales-ro.<cont>.workers.dev
-  // "routes": [
-  //   { "pattern": "sdlsales.ro", "custom_domain": true },
-  //   { "pattern": "www.sdlsales.ro", "custom_domain": true }
-  // ],
+  // Domeniile proprii; zona sdlsales.ro e în același cont Cloudflare, deci DNS-ul se configurează automat la deploy
+  "routes": [
+    { "pattern": "sdlsales.ro", "custom_domain": true },
+    { "pattern": "www.sdlsales.ro", "custom_domain": true }
+  ],
   // Runs the Astro build before each deploy, so nothing needs setting in the dashboard
   "build": { "command": "npm run build" },
   // Needed by `wrangler preview` (preview builds for branches and PRs)
