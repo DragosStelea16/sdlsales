@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../site';
-interface Props { title: string; description?: string; image?: string }
-const { title, description = SITE.description, image = '/og.png' } = Astro.props;
+interface Props { title: string; description?: string; image?: string; type?: string }
+const { title, description = SITE.description, image = '/og.png', type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const c = SITE.company;
@@ -19,17 +19,19 @@ const c = SITE.company;
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={type} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:locale" content="ro_RO" />
   <meta name="twitter:card" content="summary_large_image" />
+  <slot name="head" />
 </head>
 <body>
   <header class="site-head wrap">
     <a class="brand" href="/"><img src="/images/logo-sdl-icon.png" width="28" height="32" alt="" /><span>{SITE.brand}</span></a>
     <nav aria-label="Principal">
       <a href="/#produse">Produse</a>
+      <a href="/blog/">Blog</a>
       <a href="/#despre">Despre</a>
       <a href="/#contact">Contact</a>
     </nav>

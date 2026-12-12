@@ -18,4 +18,21 @@ const products = defineCollection({
   }),
 });
 
-export const collections = { products };
+// Un fișier Markdown pe articol, în src/content/blog/. Numele fișierului devine adresa: /blog/<nume-fisier>/
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),                         // 1–2 fraze, apare în listă și în Google
+    date: z.coerce.date(),                       // data publicării, ex. 2026-12-14
+    category: z.string().default('Povești de succes'),
+    image: z.string().optional(),                // cale din public/, ex. /images/blog/poza.jpg
+    imageAlt: z.string().optional(),
+    product: z.string().optional(),              // id-ul produsului legat, ex. geotextil-mtg-gtx
+    ctaTitle: z.string().default('Ai o lucrare asemănătoare?'),  // titlul casetei de contact de la final
+    ctaText: z.string().default('Spune-ne ce ai de făcut, cantitatea aproximativă și localitatea. Îți răspundem rapid cu o ofertă completă.'),
+    draft: z.boolean().default(false),           // true = nu apare pe site
+  }),
+});
+
+export const collections = { products, blog };
