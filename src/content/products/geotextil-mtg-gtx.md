@@ -9,7 +9,7 @@ gallery:
 specs:
   - [Material, 100% poliester (PES)]
   - [Gramaje, "22 variante, de la 110 la 1100 g/m²"]
-  - [Lățime, "max. 4,5 m"]
+  - [Lățime rolă, "1,5 / 2 / 3 / 4 m"]
   - [Lungime rolă, "50–100 m, în funcție de gramaj"]
 docs:
   - [Prezentare și specificație tehnică MTG-GTX (PDF), /fise/Geotextil-MTG-GTX.pdf]
@@ -55,7 +55,7 @@ Geotextilele MTG-GTX sunt obținute din fibre de poliester prin interțesere și
 | MTG-GTX-1000 | 1000 g/m² | 50 m | 2,20 € |
 | MTG-GTX-1100 | 1100 g/m² | 50 m | 2,43 € |
 
-Prețurile sunt orientative, în euro pe metru pătrat, fără TVA. Pentru cantități mari, transport și disponibilitate cereți o ofertă.
+Prețurile sunt orientative, pe metru pătrat, fără TVA. Rolele se livrează în lățimi de 1,5, 2, 3 sau 4 m. Pentru cantități mari, transport și disponibilitate cereți o ofertă.
 
 ## Cum alegeți gramajul
 

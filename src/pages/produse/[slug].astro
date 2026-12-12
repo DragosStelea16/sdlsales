@@ -31,6 +31,7 @@ const calcKind = ({ 'folie-anticondens-t-guard-up': 'tguard', 'geotextil-mtg-gtx
         <h1>{d.name}</h1>
         <p class="lede">{d.summary}</p>
         {d.price && <p class="price">{d.price}</p>}
+        {d.price && <p class="curs-note" data-curs></p>}
         <Contact product={d.name} />
         {d.specs.length > 0 && (
           <dl class="specs">

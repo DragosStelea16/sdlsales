@@ -12,6 +12,9 @@ export const GEOTEXTIL = [
   [800, 60, 1.76], [900, 50, 1.98], [1000, 50, 2.20], [1100, 50, 2.43],
 ].map(([g, roll, price]) => ({ name: `MTG-GTX-${g}`, grams: g, rollLength: roll, pricePerM2: price }));
 
+// Lățimi de rolă disponibile pentru geotextil (m)
+export const GEOTEXTIL_WIDTHS = [1.5, 2, 3, 4];
+
 export const PANOURI = {
   sizes: [
     { name: '2400 × 560 mm', w: 0.56, h: 2.4 },

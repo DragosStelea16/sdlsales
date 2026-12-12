@@ -1,20 +1,23 @@
 ---
 // Calculator de necesar și cost, afișat pe pagina produsului. kind = tipul de produs.
-import { TGUARD, GEOTEXTIL, PANOURI } from '../data/prices';
+import { TGUARD, GEOTEXTIL, GEOTEXTIL_WIDTHS, PANOURI } from '../data/prices';
 interface Props { kind: 'tguard' | 'geotextil' | 'panouri' }
 const { kind } = Astro.props;
-const data = { tguard: TGUARD, geotextil: GEOTEXTIL, panouri: PANOURI }[kind];
+const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXTIL_WIDTHS }, panouri: PANOURI }[kind];
 ---
 <section class="calc" id="calculator" data-kind={kind}>
   <h2>Calculator: de cât aveți nevoie</h2>
   {kind === 'tguard' && <p class="hint">Scrieți suprafața acoperișului. Adăugăm automat 10% pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
-  {kind === 'geotextil' && <p class="hint">Alegeți gramajul și scrieți suprafața de acoperit. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
+  {kind === 'geotextil' && <p class="hint">Alegeți gramajul și lățimea rolei și scrieți suprafața de acoperit. Lungimea rolei depinde de gramaj: 100 m până la 220 g/m², apoi 75 m, 60 m și 50 m la gramajele mari. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
   {kind === 'panouri' && <p class="hint">Scrieți lățimea și înălțimea peretelui. Calculăm câte panouri intră pe lățime și pe înălțime.</p>}
 
   <div class="calc-fields">
     {kind === 'geotextil' && (
       <label>Gramaj
-        <select name="variant">{GEOTEXTIL.map((v, i) => <option value={i}>{v.name} ({v.grams} g/m²)</option>)}</select>
+        <select name="variant">{GEOTEXTIL.map((v, i) => <option value={i}>{v.name} ({v.grams} g/m², rolă {v.rollLength} m)</option>)}</select>
+      </label>
+      <label>Lățime rolă
+        <select name="width">{GEOTEXTIL_WIDTHS.map((w) => <option value={w}>{String(w).replace('.', ',')} m</option>)}</select>
       </label>
     )}
     {kind === 'panouri' && (
@@ -40,51 +43,66 @@ const data = { tguard: TGUARD, geotextil: GEOTEXTIL, panouri: PANOURI }[kind];
   </div>
 
   <output aria-live="polite"></output>
-  <p class="small">Calcul orientativ. Prețurile sunt în euro, fără TVA și fără transport. Pentru oferta exactă scrieți-ne sau sunați-ne.</p>
+  <p class="small">Calcul orientativ. Prețurile sunt fără TVA și fără transport; lei la cursul BNR al zilei. Pentru oferta exactă scrieți-ne sau sunați-ne.</p>
   <script type="application/json" class="calc-data" set:html={JSON.stringify(data)} />
 </section>
 
 <script>
-  const eur = (n: number) => n.toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  import { getCurs, fmt } from '../scripts/curs';
   const num = (n: number, d = 0) => n.toLocaleString('ro-RO', { maximumFractionDigits: d });
   const val = (el: Element | null) => parseFloat(((el as HTMLInputElement | null)?.value || '').replace(',', '.')) || 0;
-  const item = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const sel = (el: Element | null) => (el as HTMLSelectElement).value;
 
-  document.querySelectorAll<HTMLElement>('.calc').forEach((box) => {
-    const kind = box.dataset.kind;
-    const data = JSON.parse(box.querySelector('.calc-data')!.textContent!);
-    const out = box.querySelector('output')!;
-    const q = (n: string) => box.querySelector(`[name="${n}"]`);
+  getCurs().then((curs) => {
+    const money = (eur: number) => `${fmt(eur)} €` + (curs ? `<span class="lei">${fmt(eur * curs.eur)} lei</span>` : '');
+    const item = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
 
-    const update = () => {
-      let html = '';
-      if (kind === 'tguard') {
-        const area = val(q('area'));
-        if (area > 0) {
-          const need = area * 1.1;
-          html = item('Necesar cu suprapuneri', num(need) + ' m²');
-          for (const v of data) {
-            const rolls = Math.ceil(need / v.rollM2);
-            html += item(`${v.name}: ${rolls} ${rolls === 1 ? 'rolă' : 'role'}`, eur(rolls * v.pricePerRoll));
+    document.querySelectorAll<HTMLElement>('.calc').forEach((box) => {
+      const kind = box.dataset.kind;
+      const data = JSON.parse(box.querySelector('.calc-data')!.textContent!);
+      const out = box.querySelector('output')!;
+      const q = (n: string) => box.querySelector(`[name="${n}"]`);
+
+      const update = () => {
+        let html = '';
+        if (kind === 'tguard') {
+          const area = val(q('area'));
+          if (area > 0) {
+            const need = area * 1.1;
+            html = item('Necesar cu suprapuneri', num(need) + ' m²');
+            for (const v of data) {
+              const rolls = Math.ceil(need / v.rollM2);
+              html += item(`${v.name}: ${rolls} ${rolls === 1 ? 'rolă' : 'role'}`, money(rolls * v.pricePerRoll));
+            }
+          }
+        } else if (kind === 'geotextil') {
+          const area = val(q('area'));
+          const v = data.variants[Number(sel(q('variant')))];
+          const width = Number(sel(q('width')));
+          const need = area * (1 + Number(sel(q('overlap'))));
+          if (area > 0) {
+            const rollM2 = width * v.rollLength;
+            const rolls = Math.ceil(need / rollM2);
+            html = item('Necesar cu rezervă', num(need) + ' m²')
+              + item(`Role ${num(width, 1)} × ${v.rollLength} m`, `${rolls} ${rolls === 1 ? 'rolă' : 'role'}`)
+              + item('Livrat', `${num(rolls * rollM2)} m² <span class="lei">${num(rollM2)} m² pe rolă</span>`)
+              + item(`Cost ${v.name}`, money(rolls * rollM2 * v.pricePerM2));
+          }
+        } else if (kind === 'panouri') {
+          const w = val(q('width')), h = val(q('height'));
+          const si = Number(sel(q('size')));
+          const s = data.sizes[si];
+          const f = data.finishes[Number(sel(q('finish')))];
+          if (w > 0 && h > 0) {
+            const across = Math.ceil(w / s.w), up = Math.ceil(h / s.h), count = across * up;
+            html = item('Panouri', `${count} buc`) + item('Așezare', `${across} pe lățime × ${up} pe înălțime`) + item(`Cost ${f.name}`, money(count * f.prices[si]));
           }
         }
-      } else if (kind === 'geotextil') {
-        const area = val(q('area'));
-        const v = data[Number((q('variant') as HTMLSelectElement).value)];
-        const need = area * (1 + Number((q('overlap') as HTMLSelectElement).value));
-        if (area > 0) html = item('Necesar', num(need) + ' m²') + item(`Cost ${v.name}`, eur(need * v.pricePerM2)) + item('Lungime rolă', v.rollLength + ' m');
-      } else if (kind === 'panouri') {
-        const w = val(q('width')), h = val(q('height'));
-        const s = data.sizes[Number((q('size') as HTMLSelectElement).value)];
-        const f = data.finishes[Number((q('finish') as HTMLSelectElement).value)];
-        if (w > 0 && h > 0) {
-          const across = Math.ceil(w / s.w), up = Math.ceil(h / s.h), count = across * up;
-          html = item('Panouri', `${count} buc`) + item('Așezare', `${across} pe lățime × ${up} pe înălțime`) + item(`Cost ${f.name}`, eur(count * f.prices[Number((q('size') as HTMLSelectElement).value)]));
-        }
-      }
-      out.innerHTML = html ? `<dl class="calc-res">${html}</dl>` : '';
-    };
-    box.addEventListener('input', update);
-    box.addEventListener('change', update);
+        out.innerHTML = html ? `<dl class="calc-res">${html}</dl>` : '';
+      };
+      box.addEventListener('input', update);
+      box.addEventListener('change', update);
+      update();
+    });
   });
 </script>

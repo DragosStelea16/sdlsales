@@ -116,3 +116,8 @@ p { margin: 0 0 16px; }
 .calc-res dt { font-size: 13px; color: var(--ink-2); }
 .calc-res dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; color: var(--accent); }
 .calc .small { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
+
+.lei { font-weight: 500; color: var(--ink-2); font-size: .9em; }
+.curs-note { font-size: 13px; color: var(--ink-2); margin: -6px 0 0; }
+.curs-note:empty { display: none; }
+.calc-res dd .lei { display: block; font-size: 15px; }
