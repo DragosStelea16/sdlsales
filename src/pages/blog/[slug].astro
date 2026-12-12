@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const product = d.product ? await getEntry('products', d.product) : undefined;
+const date = d.date.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString().slice(0, 10),
+  image: d.image ? new URL(d.image, Astro.site).href : undefined,
+  author: { '@type': 'Organization', name: SITE.company.name },
+  publisher: { '@type': 'Organization', name: SITE.company.name },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Base title={`${d.title} · ${SITE.brand}`} description={d.summary} image={d.image} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog/">← Toate articolele</a></p>
+    <article class="narrow">
+      <p class="cat">{d.category} · <time datetime={d.date.toISOString().slice(0, 10)}>{date}</time></p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      {d.image && <img class="post-img" src={d.image} alt={d.imageAlt ?? ''} />}
+      <div class="body"><Content /></div>
+      <aside class="cta">
+        <h2>{d.ctaTitle}</h2>
+        <p>{d.ctaText}</p>
+        <Contact product={product?.data.name} />
+        {product && <p class="cta-link">Vezi gama completă: <a href={`/produse/${product.id}/`}>{product.data.name}</a></p>}
+      </aside>
+    </article>
+  </main>
+</Base>

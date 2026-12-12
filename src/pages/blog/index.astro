@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../site';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`Blog · ${SITE.brand}`} description="Povești din șantiere, sfaturi practice și noutăți despre folii anticondens, geotextile și panouri fonoabsorbante.">
+  <main class="wrap">
+    <section class="narrow blog-head">
+      <p class="eyebrow">Blog SDL Sales Group</p>
+      <h1>Din șantiere, pe scurt.</h1>
+      <p class="lede">Povești de la clienții noștri și sfaturi practice despre materialele cu care lucrăm.</p>
+    </section>
+    {posts.length === 0 ? <p class="narrow">În curând primele articole.</p> : (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a class="post-card" href={`/blog/${p.id}/`}>
+              {p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} loading="lazy" width="800" height="600" />}
+              <div>
+                <p class="cat">{p.data.category} · <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time></p>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.summary}</p>
+                <span class="more">Citește articolul →</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+</Base>
