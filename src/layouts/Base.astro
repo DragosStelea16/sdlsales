@@ -46,8 +46,12 @@ const c = SITE.company;
     <div class="foot-links">
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>}
+      <a href="/confidentialitate/">Politica de confidențialitate</a>
       <a href="https://anpc.ro/" rel="noopener">ANPC</a>
       <span>© {new Date().getFullYear()} {SITE.brand}</span>
+    </div>
+    <div class="legal-badges">
+      <a href="https://reclamatiisal.anpc.ro/" rel="noopener" target="_blank"><img src="/images/anpc-sal.svg" width="250" height="50" alt="ANPC - Soluționarea alternativă a litigiilor" loading="lazy" /></a>
     </div>
   </footer>
 </body>

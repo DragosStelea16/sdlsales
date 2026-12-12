@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
+import Calculator from '../../components/Calculator.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../site';
 
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 const { product } = Astro.props;
 const { Content } = await render(product);
 const d = product.data;
+const calcKind = ({ 'folie-anticondens-t-guard-up': 'tguard', 'geotextil-mtg-gtx': 'geotextil', 'panouri-fonoabsorbante': 'panouri' } as const)[product.id];
 ---
 <Base title={`${d.name} · ${SITE.brand}`} description={d.summary} image={d.image}>
   <main class="wrap product">
@@ -42,6 +44,9 @@ const d = product.data;
         )}
       </div>
     </div>
-    <div class="body narrow"><Content /></div>
+    <div class="body narrow">
+      {calcKind && <Calculator kind={calcKind} />}
+      <Content />
+    </div>
   </main>
 </Base>

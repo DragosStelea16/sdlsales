@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+const c = SITE.company;
+---
+<Base title={`Politica de confidențialitate · ${SITE.brand}`} description="Cum folosește SDL Sales Group datele personale pe care ni le trimiteți.">
+  <main class="wrap narrow legal" style="padding-top:48px">
+    <h1>Politica de confidențialitate</h1>
+    <p class="meta">Ultima actualizare: 12 decembrie 2026</p>
+
+    <h2>Cine suntem</h2>
+    <p>Operatorul datelor este {c.name}, CUI {c.cui}, Reg. Com. {c.regCom}, cu sediul în {c.address}. Ne puteți scrie la <a href={`mailto:${SITE.email}`}>{SITE.email}</a> sau suna la {SITE.phone}.</p>
+
+    <h2>Ce date colectăm</h2>
+    <p>Site-ul nu are formulare, conturi de utilizator sau cookie-uri de urmărire. Primim date personale doar când ne contactați din proprie inițiativă, prin email, telefon sau WhatsApp: numele, adresa de email, numărul de telefon și ce ne scrieți (de exemplu produsul, cantitatea și localitatea).</p>
+    <p>Furnizorul de găzduire (Cloudflare) prelucrează automat date tehnice, cum ar fi adresa IP, pentru a livra site-ul și a-l proteja împotriva atacurilor.</p>
+
+    <h2>De ce le folosim</h2>
+    <ul>
+      <li>ca să vă răspundem și să vă trimitem oferte (temei: demersuri înainte de încheierea unui contract, art. 6 alin. 1 lit. b GDPR);</li>
+      <li>ca să livrăm comenzile și să emitem facturi (temei: executarea contractului și obligații legale, art. 6 alin. 1 lit. b și c);</li>
+      <li>ca să funcționeze și să fie sigur site-ul (temei: interes legitim, art. 6 alin. 1 lit. f).</li>
+    </ul>
+    <p>Nu vindem datele și nu le folosim pentru reclame.</p>
+
+    <h2>Cui le transmitem</h2>
+    <p>Doar furnizorilor de care avem nevoie: găzduirea site-ului și redirecționarea emailului (Cloudflare), emailul (Google), WhatsApp (Meta), firma de curierat pentru livrări și contabilitatea. Unii dintre ei pot prelucra date și în afara UE, cu garanțiile prevăzute de GDPR.</p>
+
+    <h2>Cât timp le păstrăm</h2>
+    <p>Corespondența pentru oferte o păstrăm cel mult 3 ani de la ultimul contact. Documentele de vânzare (facturi, contracte) le păstrăm cât cere legislația fiscală și contabilă.</p>
+
+    <h2>Drepturile dumneavoastră</h2>
+    <p>Puteți cere acces la date, corectarea sau ștergerea lor, restricționarea prelucrării, portarea lor și vă puteți opune prelucrării. Scrieți-ne la <a href={`mailto:${SITE.email}`}>{SITE.email}</a> și vă răspundem în cel mult o lună. Dacă considerați că drepturile v-au fost încălcate, puteți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro/" rel="noopener">dataprotection.ro</a>).</p>
+
+    <h2>Protecția consumatorilor</h2>
+    <p>Pentru soluționarea alternativă a litigiilor vă puteți adresa ANPC, pe platforma <a href="https://reclamatiisal.anpc.ro/" rel="noopener">reclamatiisal.anpc.ro</a>.</p>
+  </main>
+</Base>
