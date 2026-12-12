@@ -1,0 +1,23 @@
+{
+  // Static site served by Cloudflare Workers (static assets). Astro builds it into ./dist (npm run build)
+  // PLACEHOLDER: Worker name; must match the name in the Cloudflare dashboard
+  "name": "new-site",
+  "compatibility_date": "2026-10-01",
+  // PLACEHOLDER: your domain. The zone must be in the same Cloudflare account, then DNS is set up automatically on deploy
+  "routes": [
+    { "pattern": "newdomain.example", "custom_domain": true },
+    { "pattern": "www.newdomain.example", "custom_domain": true }
+  ],
+  // Runs the Astro build before each deploy, so nothing needs setting in the dashboard
+  "build": { "command": "npm run build" },
+  // Needed by `wrangler preview` (preview builds for branches and PRs)
+  "previews": {},
+  // The .workers.dev address and per-version preview URLs; without them PRs get no preview link
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

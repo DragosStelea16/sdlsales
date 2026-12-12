@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+interface Props { lang: 'en' | 'ro' }
+const { lang } = Astro.props;
+
+// PLACEHOLDER: put a portrait in public/images/ (e.g. portrait.jpg, 640x800) and set its path here.
+// Leave it null to show no photo.
+const PORTRAIT: string | null = null;
+
+// PLACEHOLDER: all homepage text. Each language has its own block with the same keys.
+const copy = {
+  en: {
+    title: `${SITE.name}: PLACEHOLDER tagline`,
+    description: 'PLACEHOLDER: one sentence for search results and link previews.',
+    eyebrow: 'PLACEHOLDER role · PLACEHOLDER city, Romania',
+    h1: 'PLACEHOLDER: one sentence that says what you do.',
+    lede: 'PLACEHOLDER: two or three sentences of background, for the people this site is for.',
+    cta: 'Get in touch',
+    photoAlt: `Portrait of ${SITE.name}`,
+    previously: 'Previously',
+    previouslyList: 'PLACEHOLDER · PLACEHOLDER · PLACEHOLDER',
+    workTitle: 'Selected work',
+    workSub: 'PLACEHOLDER: one line about the projects below.',
+    featured: {
+      tag: 'PLACEHOLDER area · PLACEHOLDER dates',
+      title: 'PLACEHOLDER featured project',
+      text: 'PLACEHOLDER: what the project was and what changed because of it.',
+      stats: [
+        ['00%', 'PLACEHOLDER result'],
+        ['00', 'PLACEHOLDER result'],
+      ],
+    },
+    work: [
+      ['PLACEHOLDER area', 'PLACEHOLDER project', 'PLACEHOLDER: one or two sentences.'],
+      ['PLACEHOLDER area', 'PLACEHOLDER project', 'PLACEHOLDER: one or two sentences.'],
+      ['PLACEHOLDER area', 'PLACEHOLDER project', 'PLACEHOLDER: one or two sentences.'],
+    ],
+    writingTitle: 'Writing',
+    writingSub: 'PLACEHOLDER: one line about the articles.',
+    contactTitle: 'Contact',
+    contactText: 'PLACEHOLDER: what people should write to you about.',
+    dateLocale: 'en-GB',
+  },
+  ro: {
+    title: `${SITE.name}: PLACEHOLDER descriere scurtă`,
+    description: 'PLACEHOLDER: o frază pentru rezultatele căutării și previzualizarea linkurilor.',
+    eyebrow: 'PLACEHOLDER rol · PLACEHOLDER oraș',
+    h1: 'PLACEHOLDER: o frază care spune ce faci.',
+    lede: 'PLACEHOLDER: două-trei fraze despre tine, pentru cei cărora le e adresat site-ul.',
+    cta: 'Scrie-mi',
+    photoAlt: `Portretul lui ${SITE.name}`,
+    previously: 'Anterior',
+    previouslyList: 'PLACEHOLDER · PLACEHOLDER · PLACEHOLDER',
+    workTitle: 'Proiecte alese',
+    workSub: 'PLACEHOLDER: un rând despre proiectele de mai jos.',
+    featured: {
+      tag: 'PLACEHOLDER domeniu · PLACEHOLDER perioadă',
+      title: 'PLACEHOLDER proiect principal',
+      text: 'PLACEHOLDER: ce a fost proiectul și ce s-a schimbat datorită lui.',
+      stats: [
+        ['00%', 'PLACEHOLDER rezultat'],
+        ['00', 'PLACEHOLDER rezultat'],
+      ],
+    },
+    work: [
+      ['PLACEHOLDER domeniu', 'PLACEHOLDER proiect', 'PLACEHOLDER: una-două fraze.'],
+      ['PLACEHOLDER domeniu', 'PLACEHOLDER proiect', 'PLACEHOLDER: una-două fraze.'],
+      ['PLACEHOLDER domeniu', 'PLACEHOLDER proiect', 'PLACEHOLDER: una-două fraze.'],
+    ],
+    writingTitle: 'Articole',
+    writingSub: 'PLACEHOLDER: un rând despre articole.',
+    contactTitle: 'Contact',
+    contactText: 'PLACEHOLDER: despre ce să-ți scrie oamenii.',
+    dateLocale: 'ro-RO',
+  },
+}[lang];
+
+// Only this language's posts. A post appears on the other homepage only if it has a translation there.
+const slug = (p) => p.id.split('/').pop();
+const posts = (await getCollection('posts', (p) => !p.data.draft && p.data.lang === lang))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const href = (p) => (p.data.lang === 'ro' ? `/${slug(p)}/` : `/en/${slug(p)}/`);
+const fmt = new Intl.DateTimeFormat(copy.dateLocale, { month: 'short', year: 'numeric' });
+---
+<Base title={copy.title} description={copy.description} lang={lang} alt={lang === 'ro' ? '/' : '/ro/'}>
+  <main class="home">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="label">{copy.eyebrow}</p>
+        <h1>{copy.h1}</h1>
+        <p class="lede">{copy.lede}</p>
+        <div class="cta">
+          <a class="btn" href={`mailto:${SITE.email}`}>{copy.cta}</a>
+          {SITE.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </div>
+      </div>
+      {PORTRAIT && <img class="portrait" src={PORTRAIT} width="640" height="800" alt={copy.photoAlt} fetchpriority="high" />}
+    </section>
+
+    <section class="col previously" aria-label={copy.previously}>
+      <span class="label">{copy.previously}</span>
+      <span>{copy.previouslyList}</span>
+    </section>
+
+    <section class="col" id="work">
+      <h2>{copy.workTitle}</h2>
+      <p class="sub">{copy.workSub}</p>
+      <article class="featured">
+        <p class="label">{copy.featured.tag}</p>
+        <h3>{copy.featured.title}</h3>
+        <p>{copy.featured.text}</p>
+        <dl class="stats">
+          {copy.featured.stats.map(([value, label]) => (
+            <div><dt>{value}</dt><dd>{label}</dd></div>
+          ))}
+        </dl>
+      </article>
+      <div class="work">
+        {copy.work.map(([tag, title, text]) => (
+          <article>
+            <p class="label">{tag}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="col" id="writing">
+      <h2>{copy.writingTitle}</h2>
+      <p class="sub">{copy.writingSub}</p>
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a href={href(p)}>
+              <div class="post-head">
+                <h3>{p.data.title}</h3>
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time>
+              </div>
+              <p>{p.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="col" id="contact">
+      <h2>{copy.contactTitle}</h2>
+      <p class="sub big">{copy.contactText}</p>
+      <p class="big"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </section>
+  </main>
+</Base>
