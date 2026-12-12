@@ -5,8 +5,8 @@
   "compatibility_date": "2026-10-01",
   // PLACEHOLDER: your domain. The zone must be in the same Cloudflare account, then DNS is set up automatically on deploy
   "routes": [
-    { "pattern": "newdomain.example", "custom_domain": true },
-    { "pattern": "www.newdomain.example", "custom_domain": true }
+    { "pattern": "domeniu-nou.ro", "custom_domain": true },
+    { "pattern": "www.domeniu-nou.ro", "custom_domain": true }
   ],
   // Runs the Astro build before each deploy, so nothing needs setting in the dashboard
   "build": { "command": "npm run build" },

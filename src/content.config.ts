@@ -1,15 +1,19 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+// Un fișier Markdown pe produs, în src/content/products/. Numele fișierului devine adresa: /produse/<nume-fisier>/
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    lang: z.enum(['ro', 'en']),
+    name: z.string(),
+    summary: z.string(),                        // o frază, apare în listă și sub titlu
+    image: z.string(),                          // cale din public/, ex. /images/produs.jpg
+    gallery: z.array(z.string()).default([]),   // poze suplimentare
+    specs: z.array(z.tuple([z.string(), z.string()])).default([]), // [eticheta, valoarea]
+    price: z.string().optional(),               // ex. „de la 120 lei"; lipsă = nu apare
+    order: z.number().default(100),             // ordinea pe prima pagină (mic = primul)
     draft: z.boolean().default(false),
   }),
 });
 
-export const collections = { posts };
+export const collections = { products };

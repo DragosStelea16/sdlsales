@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', (p) => !p.data.draft);
+  return products.map((p) => ({ params: { slug: p.id }, props: { product: p } }));
+}
+const { product } = Astro.props;
+const { Content } = await render(product);
+const d = product.data;
+---
+<Base title={`${d.name} · ${SITE.brand}`} description={d.summary} image={d.image}>
+  <main class="wrap product">
+    <p class="crumbs"><a href="/#produse">← Toate produsele</a></p>
+    <div class="product-top">
+      <div class="photos">
+        <img src={d.image} alt={d.name} width="800" height="600" />
+        {d.gallery.map((src) => <img src={src} alt={d.name} loading="lazy" width="800" height="600" />)}
+      </div>
+      <div class="info">
+        <h1>{d.name}</h1>
+        <p class="lede">{d.summary}</p>
+        {d.price && <p class="price">{d.price}</p>}
+        {d.specs.length > 0 && (
+          <dl class="specs">
+            {d.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
+        <Contact product={d.name} />
+        <div class="body"><Content /></div>
+      </div>
+    </div>
+  </main>
+</Base>

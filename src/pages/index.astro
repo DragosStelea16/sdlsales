@@ -1,4 +1,46 @@
 ---
-import Home from '../components/Home.astro';
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+
+const products = (await getCollection('products', (p) => !p.data.draft))
+  .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'ro'));
 ---
-<Home lang="en" />
+<Base title={`${SITE.brand}: ${SITE.tagline}`}>
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Fabricat în România</p>
+      <h1>PLACEHOLDER: o frază care spune ce produse faci și de ce sunt bune.</h1>
+      <p class="lede">PLACEHOLDER: două fraze despre producător, materiale și pentru cine sunt produsele.</p>
+      <a class="btn" href="#produse">Vezi produsele</a>
+    </section>
+
+    <section class="wrap" id="produse">
+      <h2>Produse</h2>
+      <ul class="grid">
+        {products.map((p) => (
+          <li>
+            <a class="card" href={`/produse/${p.id}/`}>
+              <img src={p.data.image} alt={p.data.name} loading="lazy" width="800" height="600" />
+              <h3>{p.data.name}</h3>
+              <p>{p.data.summary}</p>
+              {p.data.price && <p class="price">{p.data.price}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap narrow" id="despre">
+      <h2>Despre noi</h2>
+      <p>PLACEHOLDER: cine e producătorul, de când există, unde e fabrica, ce îl face diferit.</p>
+    </section>
+
+    <section class="wrap narrow" id="contact">
+      <h2>Contact</h2>
+      <p>PLACEHOLDER: scrie-ne pentru prețuri, stoc și livrare. Răspundem în aceeași zi lucrătoare.</p>
+      <Contact />
+    </section>
+  </main>
+</Base>

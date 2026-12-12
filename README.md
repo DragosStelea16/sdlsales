@@ -1,18 +1,17 @@
-# new-site (PLACEHOLDER: domain)
+# Site de produse (PLACEHOLDER: domeniu-nou.ro)
 
-Site personal construit cu Astro 7, găzduit pe Cloudflare Workers (static assets). Fiecare commit pe `main` publică automat.
-Structura e pornită de la proiectul vladgriguta.com.
+Site static construit cu Astro, găzduit pe Cloudflare Workers. Fără CMS: conținutul e în fișiere Markdown. Fiecare commit pe `main` publică automat.
 
 ## De completat înainte de lansare
 
-Caută `PLACEHOLDER` în proiect (`grep -rn PLACEHOLDER src astro.config.mjs wrangler.jsonc`). Principalele locuri:
+Caută `PLACEHOLDER` (`grep -rn PLACEHOLDER src public astro.config.mjs wrangler.jsonc`):
 
-- `src/site.ts`: nume, inițiale pentru logo, domeniu, email, linkuri (LinkedIn/GitHub), descrierea RSS
-- `astro.config.mjs`: `site` (domeniul)
-- `wrangler.jsonc`: numele Worker-ului și cele două domenii (`domeniu` și `www.domeniu`)
-- `src/components/Home.astro`: toate textele primei pagini (EN și RO) și portretul (opțional)
-- `src/components/Mark.astro`, `public/favicon.svg`, `public/apple-touch-icon.png` (180x180), `public/og.png` (1200x630): logo, iconițe, imaginea pentru linkuri distribuite
-- `src/styles/global.css` și linkul de fonturi din `src/layouts/Base.astro`: culori și fonturi
+- `src/site.ts`: marcă, email, telefon, WhatsApp, datele firmei din subsol
+- `astro.config.mjs` și `wrangler.jsonc`: domeniul și numele Worker-ului
+- `src/pages/index.astro`: textele primei pagini (titlu, despre, contact)
+- `src/content/products/*.md`: câte un fișier pe produs; pozele în `public/images/`
+- `src/components/Mark.astro`, `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og.png`: logo și iconițe
+- `src/styles/global.css`: culorile (în `:root`)
 
 ## Lucru local
 
@@ -22,16 +21,23 @@ npm run dev      # http://localhost:4321
 npm run build    # generează ./dist
 ```
 
-## Structură
+## Produs nou
 
-- `src/content/posts/ro|en/*.md(x)`: articolele, câte un fișier pe limbă, cu același nume
-- `src/components/Home.astro`: prima pagină (engleză la `/`, română la `/ro/`)
-- `src/components/Post.astro`, `src/pages/[slug].astro`, `src/pages/en/[slug].astro`: paginile de articol
-- `src/layouts/Base.astro`, `src/styles/global.css`, `src/components/Mark.astro`: layout, stil și logo
-- `wrangler.jsonc`: configurația Cloudflare (servește `./dist`, domeniile proprii)
+Creează `src/content/products/nume-produs.md` (adresa devine `/produse/nume-produs/`):
 
-## Articol nou
+```markdown
+---
+name: Numele produsului
+summary: O frază despre produs.
+image: /images/nume-produs.jpg
+gallery: [/images/nume-produs-2.jpg]
+specs:
+  - [Material, Lemn de stejar]
+  - [Dimensiuni, 40 x 30 cm]
+price: de la 250 lei
+order: 1
+---
+Descrierea produsului.
+```
 
-**Din editorul vizual:** intră pe [app.pagescms.org](https://app.pagescms.org), loghează-te cu GitHub și alege repo-ul. Articolele noi pornesc ca ciorne; apar pe site când debifezi „Ciornă”. Configurarea e în `.pages.yml`.
-
-**Din cod:** creează `src/content/posts/ro/nume-articol.md` (și opțional varianta din `en/`, cu același nume de fișier) cu `title`, `description`, `date`, `lang` în antet. Numele fișierului devine adresa articolului (română la `/nume-articol/`, engleză la `/en/nume-articol/`). Folosește `.mdx` când articolul importă componente. `draft: true` ascunde articolul.
+`draft: true` ascunde produsul.
