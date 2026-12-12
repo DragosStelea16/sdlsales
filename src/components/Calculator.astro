@@ -9,7 +9,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
   <h2>Calculator: de cât aveți nevoie</h2>
   {kind === 'tguard' && <p class="hint">Scrieți suprafața acoperișului. Adăugăm automat 10% pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
   {kind === 'geotextil' && <p class="hint">Alegeți gramajul și lățimea rolei și scrieți suprafața de acoperit. Lungimea rolei depinde de gramaj: 100 m până la 220 g/m², apoi 75 m, 60 m și 50 m la gramajele mari. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
-  {kind === 'panouri' && <p class="hint">Scrieți lățimea și înălțimea peretelui. Calculăm câte panouri intră pe lățime și pe înălțime.</p>}
+  {kind === 'panouri' && <p class="hint">Panourile se montează doar vertical, unul lângă altul (fiecare are 56 cm lățime). Alegeți înălțimea panoului și scrieți lățimea peretelui.</p>}
 
   <div class="calc-fields">
     {kind === 'geotextil' && (
@@ -22,14 +22,13 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
     )}
     {kind === 'panouri' && (
       <>
-        <label>Dimensiune panou
-          <select name="size">{PANOURI.sizes.map((s, i) => <option value={i}>{s.name}</option>)}</select>
+        <label>Înălțime panou
+          <select name="size">{PANOURI.sizes.map((s, i) => <option value={i}>{String(s.h).replace('.', ',')} m ({s.name})</option>)}</select>
         </label>
         <label>Finisaj
           <select name="finish">{PANOURI.finishes.map((f, i) => <option value={i}>{f.name}</option>)}</select>
         </label>
         <label>Lățime perete (m)<input name="width" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 3,5" /></label>
-        <label>Înălțime perete (m)<input name="height" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 2,6" /></label>
       </>
     )}
     {kind !== 'panouri' && (
@@ -89,13 +88,15 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
               + item(`Cost ${v.name}`, money(rolls * rollM2 * v.pricePerM2));
           }
         } else if (kind === 'panouri') {
-          const w = val(q('width')), h = val(q('height'));
+          const w = val(q('width'));
           const si = Number(sel(q('size')));
           const s = data.sizes[si];
           const f = data.finishes[Number(sel(q('finish')))];
-          if (w > 0 && h > 0) {
-            const across = Math.ceil(w / s.w), up = Math.ceil(h / s.h), count = across * up;
-            html = item('Panouri', `${count} buc`) + item('Așezare', `${across} pe lățime × ${up} pe înălțime`) + item(`Cost ${f.name}`, money(count * f.prices[si]));
+          if (w > 0) {
+            const count = Math.ceil(w / s.w);
+            html = item('Panouri', `${count} buc`)
+              + item('Lățime acoperită', `${num(count * s.w, 2)} m <span class="lei">${num(s.h, 2)} m înălțime</span>`)
+              + item(`Cost ${f.name}`, money(count * f.prices[si]));
           }
         }
         out.innerHTML = html ? `<dl class="calc-res">${html}</dl>` : '';
