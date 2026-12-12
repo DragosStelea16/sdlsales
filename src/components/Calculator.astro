@@ -7,7 +7,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
 ---
 <section class="calc" id="calculator" data-kind={kind}>
   <h2>Calculator: de cât aveți nevoie</h2>
-  {kind === 'tguard' && <p class="hint">Scrieți suprafața acoperișului. Adăugăm automat 10% pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
+  {kind === 'tguard' && <p class="hint">Scrieți suprafața acoperișului. O rolă are 1,5 × 50 m = 75 m² și se vinde întreagă. Dacă vreți, adăugați rezervă pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
   {kind === 'geotextil' && <p class="hint">Alegeți gramajul și lățimea rolei și scrieți suprafața de acoperit. Lungimea rolei depinde de gramaj: 100 m până la 220 g/m², apoi 75 m, 60 m și 50 m la gramajele mari. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
   {kind === 'panouri' && <p class="hint">Panourile se montează doar vertical, unul lângă altul (fiecare are 56 cm lățime). Alegeți înălțimea panoului și scrieți lățimea peretelui.</p>}
 
@@ -34,7 +34,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
     {kind !== 'panouri' && (
       <label>Suprafață (m²)<input name="area" type="text" inputmode="decimal" autocomplete="off" placeholder={kind === 'tguard' ? 'ex. 150' : 'ex. 500'} /></label>
     )}
-    {kind === 'geotextil' && (
+    {kind !== 'panouri' && (
       <label>Rezervă suprapuneri
         <select name="overlap"><option value="0">fără</option><option value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select>
       </label>
@@ -67,8 +67,9 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
         if (kind === 'tguard') {
           const area = val(q('area'));
           if (area > 0) {
-            const need = area * 1.1;
-            html = item('Necesar cu suprapuneri', num(need) + ' m²');
+            const extra = Number(sel(q('overlap')));
+            const need = area * (1 + extra);
+            html = item(extra > 0 ? 'Necesar cu rezervă' : 'Necesar', num(need, 1) + ' m²');
             for (const v of data) {
               const rolls = Math.ceil(need / v.rollM2);
               html += item(`${v.name}: ${rolls} ${rolls === 1 ? 'rolă' : 'role'}`, money(rolls * v.pricePerRoll));
