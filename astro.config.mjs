@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://sdlsales.ro', // PLACEHOLDER: domeniul tău (și în src/site.ts și wrangler.jsonc)
+  site: 'https://sdlsales.ro',
   trailingSlash: 'always',
   integrations: [sitemap()],
 });
