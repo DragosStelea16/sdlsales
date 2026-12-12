@@ -13,6 +13,7 @@ specs:
   - [Lungime rolă, "50–100 m, în funcție de gramaj"]
 docs:
   - [Prezentare și specificație tehnică MTG-GTX (PDF), /fise/Geotextil-MTG-GTX.pdf]
+price: "de la 0,31 €/m² + TVA"
 order: 2
 ---
 Geotextilele MTG-GTX sunt obținute din fibre de poliester prin interțesere și calandrare. Sunt stabile dimensional și au proprietăți mecanice ridicate, așa că pot face mai multe lucruri: separă straturile, filtrează, drenează, protejează și ranforsează.
@@ -29,30 +30,32 @@ Geotextilele MTG-GTX sunt obținute din fibre de poliester prin interțesere și
 
 ## Gama disponibilă
 
-| Produs | Gramaj | Lungime rolă |
-|---|---|---|
-| MTG-GTX-110 | 110 g/m² | 100 m |
-| MTG-GTX-130 | 130 g/m² | 100 m |
-| MTG-GTX-150 | 150 g/m² | 100 m |
-| MTG-GTX-180 | 180 g/m² | 100 m |
-| MTG-GTX-200 | 200 g/m² | 100 m |
-| MTG-GTX-220 | 220 g/m² | 100 m |
-| MTG-GTX-230 | 230 g/m² | 75 m |
-| MTG-GTX-250 | 250 g/m² | 75 m |
-| MTG-GTX-280 | 280 g/m² | 75 m |
-| MTG-GTX-300 | 300 g/m² | 75 m |
-| MTG-GTX-330 | 330 g/m² | 75 m |
-| MTG-GTX-350 | 350 g/m² | 75 m |
-| MTG-GTX-400 | 400 g/m² | 75 m |
-| MTG-GTX-450 | 450 g/m² | 75 m |
-| MTG-GTX-500 | 500 g/m² | 75 m |
-| MTG-GTX-550 | 550 g/m² | 75 m |
-| MTG-GTX-600 | 600 g/m² | 60 m |
-| MTG-GTX-700 | 700 g/m² | 60 m |
-| MTG-GTX-800 | 800 g/m² | 60 m |
-| MTG-GTX-900 | 900 g/m² | 50 m |
-| MTG-GTX-1000 | 1000 g/m² | 50 m |
-| MTG-GTX-1100 | 1100 g/m² | 50 m |
+| Produs | Gramaj | Lungime rolă | Preț (€/m², fără TVA) |
+|---|---|---|---|
+| MTG-GTX-110 | 110 g/m² | 100 m | 0,31 € |
+| MTG-GTX-130 | 130 g/m² | 100 m | 0,35 € |
+| MTG-GTX-150 | 150 g/m² | 100 m | 0,39 € |
+| MTG-GTX-180 | 180 g/m² | 100 m | 0,45 € |
+| MTG-GTX-200 | 200 g/m² | 100 m | 0,49 € |
+| MTG-GTX-220 | 220 g/m² | 100 m | 0,52 € |
+| MTG-GTX-230 | 230 g/m² | 75 m | 0,53 € |
+| MTG-GTX-250 | 250 g/m² | 75 m | 0,58 € |
+| MTG-GTX-280 | 280 g/m² | 75 m | 0,65 € |
+| MTG-GTX-300 | 300 g/m² | 75 m | 0,69 € |
+| MTG-GTX-330 | 330 g/m² | 75 m | 0,77 € |
+| MTG-GTX-350 | 350 g/m² | 75 m | 0,82 € |
+| MTG-GTX-400 | 400 g/m² | 75 m | 0,88 € |
+| MTG-GTX-450 | 450 g/m² | 75 m | 0,99 € |
+| MTG-GTX-500 | 500 g/m² | 75 m | 1,10 € |
+| MTG-GTX-550 | 550 g/m² | 75 m | 1,21 € |
+| MTG-GTX-600 | 600 g/m² | 60 m | 1,33 € |
+| MTG-GTX-700 | 700 g/m² | 60 m | 1,54 € |
+| MTG-GTX-800 | 800 g/m² | 60 m | 1,76 € |
+| MTG-GTX-900 | 900 g/m² | 50 m | 1,98 € |
+| MTG-GTX-1000 | 1000 g/m² | 50 m | 2,20 € |
+| MTG-GTX-1100 | 1100 g/m² | 50 m | 2,43 € |
+
+Prețurile sunt orientative, în euro pe metru pătrat, fără TVA. Pentru cantități mari, transport și disponibilitate cereți o ofertă.
 
 ## Cum alegeți gramajul
 
