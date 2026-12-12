@@ -1,13 +1,14 @@
 {
   // Static site served by Cloudflare Workers (static assets). Astro builds it into ./dist (npm run build)
-  // PLACEHOLDER: Worker name; must match the name in the Cloudflare dashboard
+  // Numele Worker-ului; trebuie să fie identic cu cel din dashboard-ul Cloudflare
   "name": "sdlsales-ro",
   "compatibility_date": "2026-10-01",
-  // PLACEHOLDER: your domain. The zone must be in the same Cloudflare account, then DNS is set up automatically on deploy
-  "routes": [
-    { "pattern": "sdlsales.ro", "custom_domain": true },
-    { "pattern": "www.sdlsales.ro", "custom_domain": true }
-  ],
+  // Domeniile proprii. Scoate comentariul DUPĂ ce domeniul e activ în același cont Cloudflare;
+  // până atunci site-ul e servit la adresa sdlsales-ro.<cont>.workers.dev
+  // "routes": [
+  //   { "pattern": "sdlsales.ro", "custom_domain": true },
+  //   { "pattern": "www.sdlsales.ro", "custom_domain": true }
+  // ],
   // Runs the Astro build before each deploy, so nothing needs setting in the dashboard
   "build": { "command": "npm run build" },
   // Needed by `wrangler preview` (preview builds for branches and PRs)
