@@ -1,11 +1,11 @@
 ---
 import '../styles/global.css';
-import Mark from '../components/Mark.astro';
 import { SITE } from '../site';
 interface Props { title: string; description?: string; image?: string }
 const { title, description = SITE.description, image = '/og.png' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+const c = SITE.company;
 ---
 <!doctype html>
 <html lang="ro">
@@ -15,7 +15,7 @@ const ogImage = new URL(image, Astro.site);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -27,7 +27,7 @@ const ogImage = new URL(image, Astro.site);
 </head>
 <body>
   <header class="site-head wrap">
-    <a class="brand" href="/"><Mark /><span>{SITE.brand}</span></a>
+    <a class="brand" href="/"><img src="/images/logo-sdl-icon.png" width="28" height="32" alt="" /><span>{SITE.brand}</span></a>
     <nav aria-label="Principal">
       <a href="/#produse">Produse</a>
       <a href="/#despre">Despre</a>
@@ -36,12 +36,17 @@ const ogImage = new URL(image, Astro.site);
   </header>
   <slot />
   <footer class="site-foot wrap">
-    <span>© {new Date().getFullYear()} {SITE.brand}</span>
-    <span>{SITE.company}</span>
-    <span class="foot-links">
-      <a href="https://anpc.ro/" rel="noopener">ANPC</a>
+    <div>
+      <strong>{c.name}</strong><br />
+      CUI {c.cui} · Reg. Com. {c.regCom}<br />
+      {c.address}
+    </div>
+    <div class="foot-links">
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-    </span>
+      {SITE.phone && <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>}
+      <a href="https://anpc.ro/" rel="noopener">ANPC</a>
+      <span>© {new Date().getFullYear()} {SITE.brand}</span>
+    </div>
   </footer>
 </body>
 </html>

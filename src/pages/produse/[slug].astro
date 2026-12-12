@@ -17,21 +17,31 @@ const d = product.data;
     <p class="crumbs"><a href="/#produse">← Toate produsele</a></p>
     <div class="product-top">
       <div class="photos">
-        <img src={d.image} alt={d.name} width="800" height="600" />
-        {d.gallery.map((src) => <img src={src} alt={d.name} loading="lazy" width="800" height="600" />)}
+        <img src={d.image} alt={d.name} />
+        {d.gallery.length > 0 && (
+          <div class="thumbs">
+            {d.gallery.map((src) => <a href={src}><img src={src} alt={d.name} loading="lazy" /></a>)}
+          </div>
+        )}
       </div>
       <div class="info">
+        <p class="cat">{d.category}</p>
         <h1>{d.name}</h1>
         <p class="lede">{d.summary}</p>
         {d.price && <p class="price">{d.price}</p>}
+        <Contact product={d.name} />
         {d.specs.length > 0 && (
           <dl class="specs">
             {d.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         )}
-        <Contact product={d.name} />
-        <div class="body"><Content /></div>
+        {d.docs.length > 0 && (
+          <ul class="docs">
+            {d.docs.map(([label, href]) => <li><a href={href} download>{label}</a></li>)}
+          </ul>
+        )}
       </div>
     </div>
+    <div class="body narrow"><Content /></div>
   </main>
 </Base>

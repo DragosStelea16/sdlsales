@@ -1,4 +1,4 @@
-# Site de produse (PLACEHOLDER: domeniu-nou.ro)
+# Site SDL Sales Group (PLACEHOLDER: domeniul final, provizoriu sdlsales.ro)
 
 Site static construit cu Astro, găzduit pe Cloudflare Workers. Fără CMS: conținutul e în fișiere Markdown. Fiecare commit pe `main` publică automat.
 
@@ -6,11 +6,12 @@ Site static construit cu Astro, găzduit pe Cloudflare Workers. Fără CMS: con�
 
 Caută `PLACEHOLDER` (`grep -rn PLACEHOLDER src public astro.config.mjs wrangler.jsonc`):
 
-- `src/site.ts`: marcă, email, telefon, WhatsApp, datele firmei din subsol
+- `src/site.ts`: email, telefon, WhatsApp (încă PLACEHOLDER)
 - `astro.config.mjs` și `wrangler.jsonc`: domeniul și numele Worker-ului
 - `src/pages/index.astro`: textele primei pagini (titlu, despre, contact)
 - `src/content/products/*.md`: câte un fișier pe produs; pozele în `public/images/`
-- `src/components/Mark.astro`, `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og.png`: logo și iconițe
+- `public/images/logo-sdl-icon.png`, `public/favicon.png`, `public/apple-touch-icon.png`, `public/og.png`: logo și iconițe
+- `public/fise/`: fișele tehnice PDF descărcabile
 - `src/styles/global.css`: culorile (în `:root`)
 
 ## Lucru local

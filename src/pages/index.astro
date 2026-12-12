@@ -10,10 +10,16 @@ const products = (await getCollection('products', (p) => !p.data.draft))
 <Base title={`${SITE.brand}: ${SITE.tagline}`}>
   <main>
     <section class="hero wrap">
-      <p class="eyebrow">Fabricat în România</p>
-      <h1>PLACEHOLDER: o frază care spune ce produse faci și de ce sunt bune.</h1>
-      <p class="lede">PLACEHOLDER: două fraze despre producător, materiale și pentru cine sunt produsele.</p>
-      <a class="btn" href="#produse">Vezi produsele</a>
+      <div class="hero-text">
+        <p class="eyebrow">Producție românească · Târgu Lăpuș, Maramureș</p>
+        <h1>Materiale pentru acoperișuri, drumuri și interioare liniștite.</h1>
+        <p class="lede">Folii anticondens pentru acoperiș, geotextile pentru construcții și drenaj și panouri fonoabsorbante din lemn. Cu fișe tehnice clare și ofertă rapidă, direct de la noi.</p>
+        <div class="actions">
+          <a class="btn" href="#produse">Vezi produsele</a>
+          <a class="btn ghost" href="#contact">Cere ofertă</a>
+        </div>
+      </div>
+      <img class="hero-img" src="/images/tguard-acoperis.jpg" width="911" height="1231" alt="Folie anticondens T-GUARD UP montată pe un acoperiș" fetchpriority="high" />
     </section>
 
     <section class="wrap" id="produse">
@@ -23,6 +29,7 @@ const products = (await getCollection('products', (p) => !p.data.draft))
           <li>
             <a class="card" href={`/produse/${p.id}/`}>
               <img src={p.data.image} alt={p.data.name} loading="lazy" width="800" height="600" />
+              <p class="cat">{p.data.category}</p>
               <h3>{p.data.name}</h3>
               <p>{p.data.summary}</p>
               {p.data.price && <p class="price">{p.data.price}</p>}
@@ -34,12 +41,13 @@ const products = (await getCollection('products', (p) => !p.data.draft))
 
     <section class="wrap narrow" id="despre">
       <h2>Despre noi</h2>
-      <p>PLACEHOLDER: cine e producătorul, de când există, unde e fabrica, ce îl face diferit.</p>
+      <p>SDL Sales Group este o firmă din Târgu Lăpuș, Maramureș. Punem la dispoziția constructorilor, firmelor de acoperișuri și clienților finali materiale fabricate în România, cu performanțe verificate după standardele europene (de exemplu EN 13859-1 pentru folii de acoperiș).</p>
+      <p>Pentru fiecare produs găsiți pe site fișa tehnică. Dacă nu știți ce variantă vi se potrivește, ne spuneți lucrarea și vă recomandăm noi.</p>
     </section>
 
     <section class="wrap narrow" id="contact">
       <h2>Contact</h2>
-      <p>PLACEHOLDER: scrie-ne pentru prețuri, stoc și livrare. Răspundem în aceeași zi lucrătoare.</p>
+      <p>Scrieți-ne pentru prețuri, cantități, stoc și livrare. Spuneți-ne produsul, cantitatea aproximativă și localitatea, ca să vă putem trimite o ofertă completă.</p>
       <Contact />
     </section>
   </main>
