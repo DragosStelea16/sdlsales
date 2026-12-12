@@ -36,7 +36,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
     )}
     {kind === 'geotextil' && (
       <label>Rezervă suprapuneri
-        <select name="overlap"><option value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option><option value="0">fără</option></select>
+        <select name="overlap"><option value="0">fără</option><option value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select>
       </label>
     )}
   </div>
@@ -80,12 +80,16 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
           const width = Number(sel(q('width')));
           const need = area * (1 + Number(sel(q('overlap'))));
           if (area > 0) {
+            // Se vinde la metru pătrat: costul e pe suprafața necesară. Rolele sunt doar informative
+            // (role întregi + rest tăiat din rolă), ca să nu forțăm cumpărarea unei role întregi.
             const rollM2 = width * v.rollLength;
-            const rolls = Math.ceil(need / rollM2);
-            html = item('Necesar cu rezervă', num(need) + ' m²')
-              + item(`Role ${num(width, 1)} × ${v.rollLength} m`, `${rolls} ${rolls === 1 ? 'rolă' : 'role'}`)
-              + item('Livrat', `${num(rolls * rollM2)} m² <span class="lei">${num(rollM2)} m² pe rolă</span>`)
-              + item(`Cost ${v.name}`, money(rolls * rollM2 * v.pricePerM2));
+            const full = Math.floor(need / rollM2 + 1e-9);
+            const restM = Math.ceil(((need - full * rollM2) / width) * 10) / 10;
+            const rolls = full === 0 ? '' : `${full} ${full === 1 ? 'rolă întreagă' : 'role întregi'}`;
+            const rest = restM > 0 ? `${num(restM, 1)} m din rolă` : '';
+            html = item(Number(sel(q('overlap'))) > 0 ? 'Necesar cu rezervă' : 'Necesar', num(need, 1) + ' m²')
+              + item(`Lățime ${num(width, 1)} m`, [rolls, rest].filter(Boolean).join(' + ') + `<span class="lei">rolă de ${v.rollLength} m = ${num(rollM2)} m²</span>`)
+              + item(`Cost ${v.name}`, money(need * v.pricePerM2));
           }
         } else if (kind === 'panouri') {
           const w = val(q('width'));
