@@ -8,7 +8,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
 <section class="calc" id="calculator" data-kind={kind}>
   <h2>Calculator: de cât aveți nevoie</h2>
   {kind === 'tguard' && <p class="hint">Alegeți gramajul și scrieți suprafața acoperișului. O rolă are 1,5 × 50 m = 75 m² și se vinde întreagă. Dacă vreți, adăugați rezervă pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
-  {kind === 'geotextil' && <p class="hint">Alegeți gramajul și lățimea rolei și scrieți suprafața de acoperit. Lungimea rolei depinde de gramaj: 100 m până la 220 g/m², apoi 75 m, 60 m și 50 m la gramajele mari. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
+  {kind === 'geotextil' && <p class="hint">Alegeți gramajul și lățimea rolei și scrieți suprafața de acoperit. Lungimea rolei depinde de gramaj: 100 m până la 220 g/m², 75 m până la 550 g/m², 60 m până la 800 g/m² și 50 m peste. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
   {kind === 'panouri' && <p class="hint">Panourile se montează doar vertical, unul lângă altul (fiecare are 56 cm lățime). Alegeți înălțimea panoului și scrieți lățimea peretelui.</p>}
 
   <div class="calc-fields">
@@ -96,7 +96,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
             const rest = restM > 0 ? `${num(restM, 1)} m din rolă` : '';
             html = item(Number(sel(q('overlap'))) > 0 ? 'Necesar cu rezervă' : 'Necesar', num(need, 1) + ' m²')
               + item(`Lățime ${num(width, 1)} m`, [rolls, rest].filter(Boolean).join(' + ') + `<span class="lei">rolă de ${v.rollLength} m = ${num(rollM2)} m²</span>`)
-              + item(`Cost ${v.name}`, money(need * v.pricePerM2));
+              + item(`Cost ${v.name}`, moneyLei(need * v.leiPerM2));
           }
         } else if (kind === 'panouri') {
           const w = val(q('width'));
