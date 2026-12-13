@@ -15,6 +15,8 @@ specs:
 docs:
   - [Prezentare și specificație tehnică MTG-GTX (PDF), /fise/Geotextil-MTG-GTX.pdf]
 price: "de la 1,71 lei/m² + TVA"
+seoTitle: "Geotextil MTG-GTX 110–1100 g/m², preț de la 1,71 lei/m²"
+seoDescription: "Geotextil din poliester pentru drenaj, alei, drumuri, parcări și fundații. 16 gramaje (110–1100 g/m²), role de 1,5 / 2 / 3 / 4 m. Prețuri în lei și calculator de necesar."
 order: 2
 ---
 Geotextilele MTG-GTX sunt obținute din fibre de poliester prin interțesere și calandrare. Sunt rezistente, permeabile la apă și stabile dimensional, așa că pot face mai multe lucruri: separă straturile, filtrează, drenează, protejează și ranforsează.

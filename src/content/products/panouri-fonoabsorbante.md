@@ -23,6 +23,8 @@ specs:
 docs:
   - [Prezentare panouri fonoabsorbante (PDF), /fise/Panouri-fonoabsorbante-prezentare.pdf]
 price: "de la 10,10 €/buc + TVA"
+seoTitle: "Panouri fonoabsorbante riflaje din lemn, de la 10,10 €/buc"
+seoDescription: "Panouri acustice riflate din lamele de lemn pe fetru fonoabsorbant. 5 finisaje, 3 dimensiuni standard și la comandă. Prețuri și calculator după lățimea peretelui."
 order: 3
 ---
 Panourile sunt formate din lamele de lemn așezate vertical pe un strat de fetru acustic. Lemnul dă textura și căldura, iar fetrul absoarbe sunetul. Ecoul și zgomotul de fond scad vizibil, mai ales în camerele mari cu suprafețe dure ca sticla, gresia sau betonul.

@@ -22,6 +22,8 @@ docs:
   - [Fișă tehnică T-GUARD UP 100 (PDF), /fise/T-GUARD-UP-100-fisa-tehnica.pdf]
   - [Fișă tehnică T-GUARD UP 150 (PDF), /fise/T-GUARD-UP-150-fisa-tehnica.pdf]
 price: "de la 157,00 lei/rolă (75 m²) + TVA"
+seoTitle: "Folie anticondens acoperiș T-GUARD UP, de la 157 lei/rolă"
+seoDescription: "Folie anticondens (membrană de difuzie) în 5 straturi pentru acoperișuri cu țiglă sau tablă. 9 gramaje, 100–220 g/m², rolă de 75 m². Prețuri în lei și calculator de role."
 order: 1
 ---
 T-GUARD UP se montează sub învelitoarea exterioară a acoperișului. Lasă vaporii de apă din interiorul clădirii să iasă, așa că umezeala nu se adună în termoizolație și în structura de lemn. În același timp oprește apa care vine din exterior: ploaie, zăpadă sau condens sub învelitoare.

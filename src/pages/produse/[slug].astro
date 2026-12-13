@@ -4,6 +4,7 @@ import Contact from '../../components/Contact.astro';
 import Calculator from '../../components/Calculator.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../site';
+import { TGUARD, GEOTEXTIL, PANOURI } from '../../data/prices';
 
 export async function getStaticPaths() {
   const products = await getCollection('products', (p) => !p.data.draft);
@@ -13,8 +14,50 @@ const { product } = Astro.props;
 const { Content } = await render(product);
 const d = product.data;
 const calcKind = ({ 'folie-anticondens-t-guard-up': 'tguard', 'geotextil-mtg-gtx': 'geotextil', 'panouri-fonoabsorbante': 'panouri' } as const)[product.id];
+
+// Date structurate pentru Google: produsul, intervalul de prețuri (fără TVA) și calea de navigare.
+const prices = calcKind && {
+  tguard: { cur: 'RON', list: TGUARD.map((v) => v.lei) },
+  geotextil: { cur: 'RON', list: GEOTEXTIL.map((v) => v.leiPerM2) },
+  panouri: { cur: 'EUR', list: PANOURI.finishes.flatMap((f) => f.prices) },
+}[calcKind];
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const org = new URL('/#organization', Astro.site).toString();
+const productLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      '@id': url + '#product',
+      name: d.name,
+      description: d.seoDescription ?? d.summary,
+      category: d.category,
+      url,
+      image: [d.image, ...d.gallery].map((src) => new URL(src, Astro.site).toString()),
+      brand: { '@type': 'Brand', name: d.name.includes('T-GUARD') ? 'T-GUARD UP' : d.name.includes('MTG-GTX') ? 'MTG-GTX' : SITE.brand },
+      ...(prices && {
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: prices.cur,
+          lowPrice: Math.min(...prices.list).toFixed(2),
+          highPrice: Math.max(...prices.list).toFixed(2),
+          offerCount: prices.list.length,
+          seller: { '@id': org },
+        },
+      }),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Produse', item: new URL('/#produse', Astro.site).toString() },
+        { '@type': 'ListItem', position: 2, name: d.name, item: url },
+      ],
+    },
+  ],
+};
 ---
-<Base title={`${d.name} · ${SITE.brand}`} description={d.summary} image={d.image}>
+<Base title={`${d.seoTitle ?? d.name} | ${SITE.brand}`} description={d.seoDescription ?? d.summary} image={d.image}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
   <main class="wrap product">
     <p class="crumbs"><a href="/#produse">← Toate produsele</a></p>
     <div class="product-top">
