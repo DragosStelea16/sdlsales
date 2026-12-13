@@ -6,6 +6,34 @@ const { title, description = SITE.description, image = '/og.png', type = 'websit
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const c = SITE.company;
+// Date structurate pentru Google: numele site-ului (și variantele căutate, ca „sdlsales"), logoul și firma.
+const origin = new URL('/', Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': origin + '#website',
+      url: origin,
+      name: SITE.brand,
+      alternateName: ['SDLSales', 'SDL Sales', 'sdlsales.ro', c.name],
+      inLanguage: 'ro-RO',
+      publisher: { '@id': origin + '#organization' },
+    },
+    {
+      '@type': 'Organization',
+      '@id': origin + '#organization',
+      name: c.name,
+      alternateName: ['SDL Sales Group', 'SDLSales', 'SDL Sales'],
+      url: origin,
+      logo: new URL('/images/logo-sdl-sales-group.png', Astro.site).toString(),
+      email: SITE.email,
+      telephone: '+40' + SITE.phone.replace(/\s/g, '').replace(/^0/, ''),
+      taxID: c.cui,
+      address: { '@type': 'PostalAddress', streetAddress: 'Str. 1 Mai nr. 9B', addressLocality: 'Târgu Lăpuș', addressRegion: 'Maramureș', addressCountry: 'RO' },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="ro">
@@ -15,7 +43,9 @@ const c = SITE.company;
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -23,6 +53,8 @@ const c = SITE.company;
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:locale" content="ro_RO" />
+  <meta property="og:site_name" content={SITE.brand} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <meta name="twitter:card" content="summary_large_image" />
   <slot name="head" />
 </head>
