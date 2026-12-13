@@ -1,10 +1,12 @@
-// Prețuri fără TVA, cu +2% față de lista furnizorului. Folosite de calculator.
-// Dacă schimbi un preț aici, schimbă-l și în tabelul din fișierul produsului (src/content/products/).
+// T-GUARD UP: prețuri în lei pe rolă de 75 m², fără TVA (ca pe OLX). Euro se calculează pe pagină la cursul
+// BNR al zilei. Dacă schimbi un preț aici, schimbă-l și în tabelul din
+// src/content/products/folie-anticondens-t-guard-up.md.
 export const TGUARD = [
-  { name: 'T-GUARD UP 100', rollM2: 75, pricePerRoll: 25.91 },
-  { name: 'T-GUARD UP 150', rollM2: 75, pricePerRoll: 38.86 },
-];
+  [100, 157], [120, 178], [130, 193], [140, 221], [150, 235], [160, 242], [170, 250], [200, 278], [220, 300],
+].map(([g, lei]) => ({ name: `T-GUARD UP ${g}`, grams: g, rollM2: 75, lei }));
 
+// Geotextil și panouri: prețuri în euro, fără TVA, cu +2% față de lista furnizorului. Folosite de calculator.
+// Dacă schimbi un preț aici, schimbă-l și în tabelul din fișierul produsului (src/content/products/).
 export const GEOTEXTIL = [
   [110, 100, 0.31], [130, 100, 0.35], [150, 100, 0.39], [180, 100, 0.45], [200, 100, 0.49], [220, 100, 0.52],
   [230, 75, 0.53], [250, 75, 0.58], [280, 75, 0.65], [300, 75, 0.69], [330, 75, 0.77], [350, 75, 0.82],

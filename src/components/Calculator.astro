@@ -7,11 +7,16 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
 ---
 <section class="calc" id="calculator" data-kind={kind}>
   <h2>Calculator: de cât aveți nevoie</h2>
-  {kind === 'tguard' && <p class="hint">Scrieți suprafața acoperișului. O rolă are 1,5 × 50 m = 75 m² și se vinde întreagă. Dacă vreți, adăugați rezervă pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
+  {kind === 'tguard' && <p class="hint">Alegeți gramajul și scrieți suprafața acoperișului. O rolă are 1,5 × 50 m = 75 m² și se vinde întreagă. Dacă vreți, adăugați rezervă pentru suprapuneri (10 cm între rânduri) și tăieturi.</p>}
   {kind === 'geotextil' && <p class="hint">Alegeți gramajul și lățimea rolei și scrieți suprafața de acoperit. Lungimea rolei depinde de gramaj: 100 m până la 220 g/m², apoi 75 m, 60 m și 50 m la gramajele mari. Adăugați rezervă pentru suprapuneri (de obicei 30–50 cm la îmbinări).</p>}
   {kind === 'panouri' && <p class="hint">Panourile se montează doar vertical, unul lângă altul (fiecare are 56 cm lățime). Alegeți înălțimea panoului și scrieți lățimea peretelui.</p>}
 
   <div class="calc-fields">
+    {kind === 'tguard' && (
+      <label>Gramaj
+        <select name="variant">{TGUARD.map((v, i) => <option value={i}>{v.name} ({v.grams} g/m²)</option>)}</select>
+      </label>
+    )}
     {kind === 'geotextil' && (
       <label>Gramaj
         <select name="variant">{GEOTEXTIL.map((v, i) => <option value={i}>{v.name} ({v.grams} g/m², rolă {v.rollLength} m)</option>)}</select>
@@ -42,7 +47,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
   </div>
 
   <output aria-live="polite"></output>
-  <p class="small">Calcul orientativ. Prețurile sunt fără TVA și fără transport; lei la cursul BNR al zilei. Pentru oferta exactă scrieți-ne sau sunați-ne.</p>
+  <p class="small">Calcul orientativ. Prețurile sunt fără TVA și fără transport; conversia lei / euro la cursul BNR al zilei. Pentru oferta exactă scrieți-ne sau sunați-ne.</p>
   <script type="application/json" class="calc-data" set:html={JSON.stringify(data)} />
 </section>
 
@@ -54,6 +59,7 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
 
   getCurs().then((curs) => {
     const money = (eur: number) => `${fmt(eur)} €` + (curs ? `<span class="lei">${fmt(eur * curs.eur)} lei</span>` : '');
+    const moneyLei = (lei: number) => `${fmt(lei)} lei` + (curs ? `<span class="lei">${fmt(lei / curs.eur)} €</span>` : '');
     const item = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
 
     document.querySelectorAll<HTMLElement>('.calc').forEach((box) => {
@@ -69,11 +75,11 @@ const data = { tguard: TGUARD, geotextil: { variants: GEOTEXTIL, widths: GEOTEXT
           if (area > 0) {
             const extra = Number(sel(q('overlap')));
             const need = area * (1 + extra);
-            html = item(extra > 0 ? 'Necesar cu rezervă' : 'Necesar', num(need, 1) + ' m²');
-            for (const v of data) {
-              const rolls = Math.ceil(need / v.rollM2);
-              html += item(`${v.name}: ${rolls} ${rolls === 1 ? 'rolă' : 'role'}`, money(rolls * v.pricePerRoll));
-            }
+            const v = data[Number(sel(q('variant')))];
+            const rolls = Math.ceil(need / v.rollM2);
+            html = item(extra > 0 ? 'Necesar cu rezervă' : 'Necesar', num(need, 1) + ' m²')
+              + item('Role de 75 m²', `${rolls} ${rolls === 1 ? 'rolă' : 'role'} <span class="lei">${num(rolls * v.rollM2)} m² în total</span>`)
+              + item(`Cost ${v.name}`, moneyLei(rolls * v.lei));
           }
         } else if (kind === 'geotextil') {
           const area = val(q('area'));

@@ -10,9 +10,9 @@ gallery:
   - /images/tguard-straturi.jpg
   - /images/tguard-ambalaj.jpg
 specs:
-  - [Variante, "T-GUARD UP 100 și T-GUARD UP 150"]
-  - [Masă, "100 / 150 g/m² (±10%)"]
-  - [Rolă, "1,5 m × min. 50 m"]
+  - [Variante, "9 gramaje, de la T-GUARD UP 100 la T-GUARD UP 220"]
+  - [Masă, "100 / 120 / 130 / 140 / 150 / 160 / 170 / 200 / 220 g/m²"]
+  - [Rolă, "1,5 m × 50 m = 75 m²"]
   - [Impermeabilitate, "Clasa W1, și după îmbătrânire"]
   - [Difuzie vapori (Sd), "0,03–0,05 m"]
   - [Reacție la foc, Clasa E]
@@ -21,14 +21,32 @@ specs:
 docs:
   - [Fișă tehnică T-GUARD UP 100 (PDF), /fise/T-GUARD-UP-100-fisa-tehnica.pdf]
   - [Fișă tehnică T-GUARD UP 150 (PDF), /fise/T-GUARD-UP-150-fisa-tehnica.pdf]
-price: "de la 25,91 €/rolă (75 m²) + TVA"
+price: "de la 157,00 lei/rolă (75 m²) + TVA"
 order: 1
 ---
 T-GUARD UP se montează sub învelitoarea exterioară a acoperișului. Lasă vaporii de apă din interiorul clădirii să iasă, așa că umezeala nu se adună în termoizolație și în structura de lemn. În același timp oprește apa care vine din exterior: ploaie, zăpadă sau condens sub învelitoare.
 
-Se folosește sub țiglă ceramică, țiglă de beton, tablă și alte învelitori compatibile. Pe fațadele ventilate ale caselor și halelor industriale poate fi folosită și ca barieră de vânt.
+Membrană în 5 straturi, rezistentă la apă și cu permeabilitate ridicată la vapori. Se folosește sub țiglă ceramică, țiglă de beton, tablă și alte învelitori compatibile. Pe fațadele ventilate ale caselor și halelor industriale poate fi folosită și ca barieră de vânt.
 
-## Care variantă vi se potrivește
+## Variante și prețuri
+
+O rolă are 1,5 m × 50 m = 75 m².
+
+| Variantă | Gramaj | Preț pe rolă (fără TVA) |
+|---|---|---|
+| T-GUARD UP 100 | 100 g/m² | 157,00 lei |
+| T-GUARD UP 120 | 120 g/m² | 178,00 lei |
+| T-GUARD UP 130 | 130 g/m² | 193,00 lei |
+| T-GUARD UP 140 | 140 g/m² | 221,00 lei |
+| T-GUARD UP 150 | 150 g/m² | 235,00 lei |
+| T-GUARD UP 160 | 160 g/m² | 242,00 lei |
+| T-GUARD UP 170 | 170 g/m² | 250,00 lei |
+| T-GUARD UP 200 | 200 g/m² | 278,00 lei |
+| T-GUARD UP 220 | 220 g/m² | 300,00 lei |
+
+Prețurile sunt fără TVA. Euro este calculat la cursul BNR al zilei. Pentru cantități mari și transport cereți o ofertă.
+
+## Diferențe tehnice: 100 față de 150
 
 | | T-GUARD UP 100 | T-GUARD UP 150 |
 |---|---|---|
@@ -36,10 +54,9 @@ Se folosește sub țiglă ceramică, țiglă de beton, tablă și alte învelito
 | Rezistență la sfâșiere (longitudinal / transversal) | 115 / 145 N | 130 / 150 N |
 | Tracțiune (longitudinal / transversal) | 200 / 120 N/50 mm | 210 / 190 N/50 mm |
 | Tracțiune după îmbătrânire (longitudinal / transversal) | 160 / 110 N/50 mm | 240 / 150 N/50 mm |
-| Preț pe rolă de 75 m² (fără TVA) | 25,91 € | 38,86 € |
 | Recomandată pentru | lucrări rezidențiale uzuale, cost controlat | suprafețe mari, manipulare intensă, siguranță în plus |
 
-O rolă are 1,5 m × 50 m = 75 m². Prețurile sunt în euro, fără TVA. Pentru cantități mari și transport cereți o ofertă.
+Fișele tehnice complete pentru 100 și 150 sunt mai jos. Pentru celelalte gramaje cereți-ne fișa.
 
 ## Montaj pe scurt
 
