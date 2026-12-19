@@ -21,8 +21,8 @@ specs:
 docs:
   - [Fișă tehnică T-GUARD UP 100 (PDF), /fise/T-GUARD-UP-100-fisa-tehnica.pdf]
   - [Fișă tehnică T-GUARD UP 150 (PDF), /fise/T-GUARD-UP-150-fisa-tehnica.pdf]
-price: "de la 157,00 lei/rolă (75 m²) + TVA"
-seoTitle: "Folie anticondens acoperiș T-GUARD UP, de la 157 lei/rolă"
+price: "de la 149,00 lei/rolă (75 m²) + TVA"
+seoTitle: "Folie anticondens acoperiș T-GUARD UP, de la 149 lei/rolă"
 seoDescription: "Folie anticondens (membrană de difuzie) în 5 straturi pentru acoperișuri cu țiglă sau tablă. 9 gramaje, 100–220 g/m², rolă de 75 m². Prețuri în lei și calculator de role."
 order: 1
 ---
@@ -36,15 +36,15 @@ O rolă are 1,5 m × 50 m = 75 m².
 
 | Variantă | Gramaj | Preț pe rolă (fără TVA) |
 |---|---|---|
-| T-GUARD UP 100 | 100 g/m² | 157,00 lei |
-| T-GUARD UP 120 | 120 g/m² | 178,00 lei |
-| T-GUARD UP 130 | 130 g/m² | 193,00 lei |
-| T-GUARD UP 140 | 140 g/m² | 221,00 lei |
-| T-GUARD UP 150 | 150 g/m² | 235,00 lei |
-| T-GUARD UP 160 | 160 g/m² | 242,00 lei |
-| T-GUARD UP 170 | 170 g/m² | 250,00 lei |
-| T-GUARD UP 200 | 200 g/m² | 278,00 lei |
-| T-GUARD UP 220 | 220 g/m² | 300,00 lei |
+| T-GUARD UP 100 | 100 g/m² | 149,00 lei |
+| T-GUARD UP 120 | 120 g/m² | 169,00 lei |
+| T-GUARD UP 130 | 130 g/m² | 183,00 lei |
+| T-GUARD UP 140 | 140 g/m² | 210,00 lei |
+| T-GUARD UP 150 | 150 g/m² | 223,00 lei |
+| T-GUARD UP 160 | 160 g/m² | 230,00 lei |
+| T-GUARD UP 170 | 170 g/m² | 238,00 lei |
+| T-GUARD UP 200 | 200 g/m² | 264,00 lei |
+| T-GUARD UP 220 | 220 g/m² | 285,00 lei |
 
 Prețurile sunt fără TVA. Euro este calculat la cursul BNR al zilei. Pentru cantități mari și transport cereți o ofertă.
 

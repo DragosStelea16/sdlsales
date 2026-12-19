@@ -2,7 +2,7 @@
 // BNR al zilei. Dacă schimbi un preț aici, schimbă-l și în tabelul din
 // src/content/products/folie-anticondens-t-guard-up.md.
 export const TGUARD = [
-  [100, 157], [120, 178], [130, 193], [140, 221], [150, 235], [160, 242], [170, 250], [200, 278], [220, 300],
+  [100, 149], [120, 169], [130, 183], [140, 210], [150, 223], [160, 230], [170, 238], [200, 264], [220, 285],
 ].map(([g, lei]) => ({ name: `T-GUARD UP ${g}`, grams: g, rollM2: 75, lei }));
 
 // Geotextil MTG-GTX: prețuri în lei pe m², fără TVA (ca pe OLX). Euro se calculează pe pagină la cursul BNR al zilei.
