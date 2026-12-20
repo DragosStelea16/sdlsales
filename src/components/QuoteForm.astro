@@ -1,0 +1,69 @@
+---
+// Formular de cerere ofertă de pe pagina produsului. Trimite la /api/oferta (worker/index.js), care trimite
+// emailul prin Cloudflare Email Service. Merge și fără JavaScript (POST simplu, apoi pagina /cerere-trimisa/).
+import { SITE } from '../site';
+import { TGUARD, GEOTEXTIL, PANOURI } from '../data/prices';
+interface Props { product: string; kind?: 'tguard' | 'geotextil' | 'panouri' }
+const { product, kind } = Astro.props;
+
+const variants = kind && {
+  tguard: TGUARD.map((v) => `${v.name} (${v.grams} g/m²)`),
+  geotextil: GEOTEXTIL.map((v) => `${v.name} (${v.grams} g/m²)`),
+  panouri: PANOURI.finishes.flatMap((f) => PANOURI.sizes.map((s) => `${f.name}, ${s.name}`)),
+}[kind];
+const qtyHint = { tguard: 'ex. 4 role sau 300 m²', geotextil: 'ex. 500 m²', panouri: 'ex. 12 bucăți sau 8 m²' }[kind ?? 'tguard'];
+const wa = SITE.whatsapp && `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Bună ziua, aș dori o ofertă pentru ${product}.`)}`;
+---
+<section class="quote" id="oferta">
+  <h2>Cere ofertă</h2>
+  <p class="hint">Completați câmpurile și vă sunăm sau vă scriem cu prețul final, stocul și costul transportului, de obicei în aceeași zi lucrătoare.</p>
+  <form method="post" action="/api/oferta" data-quote>
+    <input type="hidden" name="produs" value={product} />
+    <div class="quote-grid">
+      {variants && (
+        <label class="full">Variantă
+          <select name="varianta">
+            <option value="">Nu știu încă, vreau o recomandare</option>
+            {variants.map((v) => <option>{v}</option>)}
+          </select>
+        </label>
+      )}
+      <label>Cantitate<input name="cantitate" type="text" required maxlength="100" placeholder={qtyHint} /></label>
+      <label>Localitate (livrare)<input name="localitate" type="text" required maxlength="100" autocomplete="address-level2" placeholder="ex. Baia Mare" /></label>
+      <label>Nume<input name="nume" type="text" required maxlength="100" autocomplete="name" /></label>
+      <label>Telefon<input name="telefon" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" pattern="[0-9+ ().\-]{9,30}" title="Un număr de telefon, de ex. 0722 123 456" /></label>
+      <label class="full"><span>Email <span class="opt">(opțional)</span></span><input name="email" type="email" maxlength="150" autocomplete="email" /></label>
+      <label class="full"><span>Mesaj <span class="opt">(opțional)</span></span><textarea name="mesaj" rows="3" maxlength="2000" placeholder="Detalii despre lucrare, termen, întrebări"></textarea></label>
+      <label class="hp" aria-hidden="true">Nu completați<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <p class="small">Folosim datele doar ca să vă răspundem la cerere. Detalii în <a href="/confidentialitate/">politica de confidențialitate</a>.</p>
+    <button class="btn" type="submit">Trimite cererea</button>
+    <p class="quote-status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="quote-done" hidden>Mulțumim, am primit cererea. Vă contactăm în curând la numărul lăsat.</p>
+  <template data-quote-fail>Nu am putut trimite cererea. Vă rugăm să ne sunați la <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>{wa && <> sau să ne scrieți pe <a href={wa} rel="noopener">WhatsApp</a></>}.</template>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-quote]')) {
+    const section = form.closest('.quote')!;
+    const status = form.querySelector<HTMLElement>('.quote-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const fail = section.querySelector<HTMLTemplateElement>('template[data-quote-fail]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Se trimite…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || res.status);
+        form.hidden = true;
+        section.querySelector<HTMLElement>('.quote-done')!.hidden = false;
+      } catch {
+        status.replaceChildren(fail.content.cloneNode(true));
+        button.disabled = false;
+      }
+    });
+  }
+</script>

@@ -38,7 +38,7 @@ const jsonLd = {
       <aside class="cta">
         <h2>{d.ctaTitle}</h2>
         <p>{d.ctaText}</p>
-        <Contact product={product?.data.name} />
+        <Contact product={product?.data.name} quoteHref={product && `/produse/${product.id}/#oferta`} />
         {product && <p class="cta-link">Vezi gama completă: <a href={`/produse/${product.id}/`}>{product.data.name}</a></p>}
       </aside>
     </article>
