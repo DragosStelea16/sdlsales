@@ -17,6 +17,13 @@ docs:
 price: "de la 1,71 lei/m² + TVA"
 seoTitle: "Geotextil MTG-GTX 110–1100 g/m², preț de la 1,71 lei/m²"
 seoDescription: "Geotextil din poliester pentru drenaj, alei, drumuri, parcări și fundații. 16 gramaje (110–1100 g/m²), role de 1,5 / 2 / 3 / 4 m. Prețuri în lei și calculator de necesar."
+faq:
+  - ["Ce gramaj de geotextil îmi trebuie?", "Gramajul mai mare înseamnă rezistență mai mare la tracțiune și la perforare. Pentru drenaje și separări ușoare se folosesc de obicei gramajele mici, iar pentru drumuri, fundații și depozite de deșeuri cele mari. Spuneți-ne lucrarea și vă recomandăm varianta potrivită."]
+  - ["Geotextilul MTG-GTX este țesut sau nețesut?", "Este un geotextil nețesut, din 100% fibre de poliester, obținut prin interțesere și calandrare. Este stabil dimensional și permeabil la apă."]
+  - ["Lasă apa să treacă?", "Da. Geotextilul este permeabil la apă, așa că poate fi folosit pentru drenaj și filtrare, de exemplu în jurul țevilor de drenaj. Valorile de permeabilitate pentru fiecare gramaj sunt în specificația tehnică."]
+  - ["Ce dimensiuni au rolele?", "Rolele se livrează în lățimi de 1,5, 2, 3 sau 4 m. Lungimea depinde de gramaj: 100 m la 110–220 g/m², 75 m la 230–550 g/m², 60 m la 600–800 g/m² și 50 m la 900–1100 g/m²."]
+  - ["Cum se calculează prețul?", "Prețul este pe metru pătrat, fără TVA. Suprafața unei role este lățimea înmulțită cu lungimea. Calculatorul de pe această pagină vă arată necesarul și costul estimat."]
+  - ["Cum se face plata?", "Comenzile de geotextil se onorează numai cu plata integrală în avans, înainte de livrare. Transportul și disponibilitatea se stabilesc în ofertă."]
 order: 2
 ---
 Geotextilele MTG-GTX sunt obținute din fibre de poliester prin interțesere și calandrare. Sunt rezistente, permeabile la apă și stabile dimensional, așa că pot face mai multe lucruri: separă straturile, filtrează, drenează, protejează și ranforsează.

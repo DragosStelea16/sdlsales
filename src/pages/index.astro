@@ -6,8 +6,23 @@ import { SITE } from '../site';
 
 const products = (await getCollection('products', (p) => !p.data.draft))
   .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'ro'));
+
+// Întrebări generale (cele despre fiecare produs sunt în fișierul produsului, câmpul „faq").
+const faq: [string, string][] = [
+  ['Prețurile de pe site includ TVA?', 'Nu. Toate prețurile sunt afișate fără TVA, ca „de la … + TVA". Prețul final, cu TVA și transport, îl primiți în ofertă.'],
+  ['Cum cer o ofertă?', `Scrieți-ne la ${SITE.email} sau sunați ori trimiteți un mesaj pe WhatsApp la ${SITE.phone}. Spuneți-ne produsul, cantitatea aproximativă și localitatea, ca să vă putem trimite o ofertă completă.`],
+  ['Livrați și în afara Maramureșului?', 'Transportul se stabilește în ofertă, în funcție de produs, cantitate și localitate. Spuneți-ne unde este lucrarea și vă spunem costul și termenul.'],
+  ['Unde găsesc fișele tehnice?', 'Fișele tehnice PDF sunt pe pagina fiecărui produs și adunate pe pagina Fișe tehnice. Pentru alte gramaje sau documente, cereți-ne fișa pe email.'],
+  ['Nu știu ce variantă îmi trebuie. Mă puteți ajuta?', 'Da. Descrieți-ne lucrarea (de exemplu acoperiș cu tablă, alee pietruită sau o sală cu ecou) și vă recomandăm produsul, gramajul și cantitatea potrivită.'],
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 ---
 <Base title={`${SITE.brand}: ${SITE.tagline}`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <main>
     <section class="hero wrap">
       <div class="hero-text">
@@ -42,7 +57,12 @@ const products = (await getCollection('products', (p) => !p.data.draft))
     <section class="wrap narrow" id="despre">
       <h2>Despre noi</h2>
       <p>SDL Sales Group este o firmă din Târgu Lăpuș, Maramureș. Punem la dispoziția constructorilor, firmelor de acoperișuri și clienților finali materiale fabricate în România, cu performanțe verificate după standardele europene (de exemplu EN 13859-1 pentru folii de acoperiș).</p>
-      <p>Pentru fiecare produs găsiți pe site fișa tehnică. Dacă nu știți ce variantă vi se potrivește, ne spuneți lucrarea și vă recomandăm noi.</p>
+      <p>Pentru fiecare produs găsiți pe site <a href="/fise-tehnice/">fișa tehnică</a>. Dacă nu știți ce variantă vi se potrivește, ne spuneți lucrarea și vă recomandăm noi.</p>
+    </section>
+
+    <section class="wrap narrow faq" id="intrebari">
+      <h2>Întrebări frecvente</h2>
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </section>
 
     <section class="wrap narrow" id="contact">
