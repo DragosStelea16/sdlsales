@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Calculator from '../../components/Calculator.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../site';
 import { TGUARD, GEOTEXTIL, PANOURI } from '../../data/prices';
@@ -56,7 +57,7 @@ const productLd = {
   ],
 };
 ---
-<Base title={`${d.seoTitle ?? d.name} | ${SITE.brand}`} description={d.seoDescription ?? d.summary} image={d.image}>
+<Base title={`${d.seoTitle ?? d.name} | ${SITE.brand}`} description={d.seoDescription ?? d.summary} image={d.image} whatsappText={`Bună ziua, aș dori informații despre ${d.name}.`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
   <main class="wrap product">
     <p class="crumbs"><a href="/#produse">← Toate produsele</a></p>
@@ -75,7 +76,7 @@ const productLd = {
         <p class="lede">{d.summary}</p>
         {d.price && <p class="price">{d.price}</p>}
         {d.price && <p class="curs-note" data-curs></p>}
-        <Contact product={d.name} />
+        <Contact product={d.name} quoteHref="#oferta" />
         {d.specs.length > 0 && (
           <dl class="specs">
             {d.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -91,6 +92,7 @@ const productLd = {
     <div class="body narrow">
       {calcKind && <Calculator kind={calcKind} />}
       <Content />
+      <QuoteForm product={d.name} kind={calcKind} />
     </div>
   </main>
 </Base>

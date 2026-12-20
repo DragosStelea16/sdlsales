@@ -1,0 +1,13 @@
+---
+// Pagina afișată după trimiterea formularului de ofertă când browserul nu rulează JavaScript.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title={`Cerere trimisă · ${SITE.brand}`} description="Am primit cererea de ofertă.">
+  <meta slot="head" name="robots" content="noindex" />
+  <main class="wrap narrow">
+    <h1>Mulțumim, am primit cererea</h1>
+    <p class="lede">Vă contactăm în curând la numărul lăsat, cu prețul final, stocul și costul transportului.</p>
+    <p><a href="/#produse">← Înapoi la produse</a></p>
+  </main>
+</Base>

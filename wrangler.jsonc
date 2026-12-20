@@ -17,6 +17,10 @@
   // The .workers.dev address and per-version preview URLs; without them PRs get no preview link
   "workers_dev": true,
   "preview_urls": true,
+  // Emailul trimis de formularul de cerere ofertă (/api/oferta). Poate trimite doar către această adresă,
+  // care e deja verificată în Email Routing (acolo ajunge contact@sdlsales.ro). Expeditorul e formular@sdlsales.ro,
+  // deci domeniul trebuie activat o dată în Cloudflare: Compute & AI > Email Service > Email Sending > sdlsales.ro.
+  "send_email": [{ "name": "EMAIL", "destination_address": "sdlsalesgroup@gmail.com" }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

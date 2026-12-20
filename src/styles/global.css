@@ -121,3 +121,30 @@ p { margin: 0 0 16px; }
 .curs-note { font-size: 13px; color: var(--ink-2); margin: -6px 0 0; }
 .curs-note:empty { display: none; }
 .calc-res dd .lei { display: block; font-size: 15px; }
+
+/* Formular cerere ofertă */
+.quote { margin: 56px 0 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); scroll-margin-top: 20px; }
+.quote h2 { margin: 0 0 6px; font-size: 24px; }
+.quote .hint { color: var(--ink-2); font-size: 15px; }
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 16px 0; }
+.quote-grid .full { grid-column: 1 / -1; }
+.quote label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.quote .opt { font-weight: 400; }
+.quote input, .quote select, .quote textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+.quote textarea { resize: vertical; }
+.quote .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.quote .small { font-size: 13px; color: var(--ink-2); }
+.quote .small a, .quote-status a { color: var(--accent); font-weight: 600; }
+.quote button { cursor: pointer; }
+.quote button:disabled { opacity: .6; cursor: default; }
+.quote-status { font-size: 15px; margin: 12px 0 0; }
+.quote-status:empty { display: none; }
+.quote-done { font-weight: 600; color: var(--accent); margin: 16px 0 0; }
+@media (max-width: 600px) { .quote { padding: 18px; } .quote-grid { grid-template-columns: 1fr; } }
+
+/* Buton WhatsApp fix, doar pe telefon */
+.wa-fab { display: none; }
+@media (max-width: 760px) {
+  .wa-fab { display: grid; place-items: center; position: fixed; z-index: 50; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+  .site-foot { padding-bottom: 96px; }
+}
