@@ -24,6 +24,14 @@ docs:
 price: "de la 149,00 lei/rolă (75 m²) + TVA"
 seoTitle: "Folie anticondens acoperiș T-GUARD UP, de la 149 lei/rolă"
 seoDescription: "Folie anticondens (membrană de difuzie) în 5 straturi pentru acoperișuri cu țiglă sau tablă. 9 gramaje, 100–220 g/m², rolă de 75 m². Prețuri în lei și calculator de role."
+faq:
+  - ["Ce gramaj aleg: T-GUARD UP 100 sau 150?", "Pentru lucrări rezidențiale uzuale, T-GUARD UP 100 este suficientă și are cel mai bun preț. T-GUARD UP 150 are rezistență mai mare la tracțiune, mai ales după îmbătrânire, și o recomandăm pentru suprafețe mari, manipulare intensă sau când vreți siguranță în plus. Diferențele exacte sunt în tabelul de mai sus și în fișele tehnice."]
+  - ["Câți metri pătrați are o rolă și câte role îmi trebuie?", "O rolă are 1,5 m × 50 m = 75 m². La montaj rândurile se suprapun pe 10 cm, așa că suprafața acoperită efectiv este puțin mai mică. Calculatorul de pe această pagină vă arată numărul de role pentru suprafața acoperișului, cu rezervă pentru suprapuneri dacă o adăugați."]
+  - ["Se poate monta sub tablă și pe acoperișuri neventilate?", "Da. Conform fișei tehnice, T-GUARD UP se folosește pe acoperișuri ventilate și neventilate, sub țiglă ceramică, țiglă de beton, tablă și alte învelitori compatibile. Poate fi folosită și ca barieră de vânt pe fațade ventilate."]
+  - ["Cât timp poate sta folia neacoperită, în soare?", "Fișa tehnică indică o rezistență UV de maximum 3 luni. Recomandăm totuși montarea învelitorii finale în cel mult o lună de la montarea foliei."]
+  - ["Sunt obligatorii contrașipcile?", "Da. Folia se fixează pe căpriori cu capse sau cuie, apoi se montează contrașipcile, care lasă spațiul de ventilare dintre folie și învelitoare."]
+  - ["Ce standard respectă folia?", "T-GUARD UP este testată după EN 13859-1:2010: impermeabilitate clasa W1 (și după îmbătrânire), reacție la foc clasa E, flexibilitate la frig până la -40 °C și Sd între 0,03 și 0,05 m."]
+  - ["Prețul include TVA?", "Nu. Prețurile de pe site sunt fără TVA. Pentru cantități mari și transport cereți o ofertă, cu localitatea livrării."]
 order: 1
 ---
 T-GUARD UP se montează sub învelitoarea exterioară a acoperișului. Lasă vaporii de apă din interiorul clădirii să iasă, așa că umezeala nu se adună în termoizolație și în structura de lemn. În același timp oprește apa care vine din exterior: ploaie, zăpadă sau condens sub învelitoare.
