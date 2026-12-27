@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+
+// Toate fișele tehnice PDF, adunate din câmpul „docs" al fiecărui produs.
+const products = (await getCollection('products', (p) => !p.data.draft && p.data.docs.length > 0))
+  .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'ro'));
+---
+<Base
+  title={`Fișe tehnice PDF: folie anticondens T-GUARD UP, geotextil MTG-GTX | ${SITE.brand}`}
+  description="Descărcați fișele tehnice PDF pentru folia anticondens T-GUARD UP 100 și 150, geotextilul MTG-GTX și panourile fonoabsorbante. Proprietăți, standarde și valori testate."
+>
+  <main class="wrap narrow">
+    <h1 style="margin-top: 48px">Fișe tehnice</h1>
+    <p class="lede">Fișele tehnice ale produselor, în PDF, cu proprietățile, standardele și valorile testate. Dacă aveți nevoie de fișa altui gramaj sau de alte documente, scrieți-ne la <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <ul class="sheets">
+      {products.map((p) => (
+        <li>
+          <p class="cat">{p.data.category}</p>
+          <h2><a href={`/produse/${p.id}/`}>{p.data.name}</a></h2>
+          <p>{p.data.summary}</p>
+          <div class="docs"><ul>
+            {p.data.docs.map(([label, href]) => <li><a href={href} download>{label}</a></li>)}
+          </ul></div>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

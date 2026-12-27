@@ -12,6 +12,7 @@ const products = defineCollection({
     gallery: z.array(z.string()).default([]),    // poze suplimentare
     specs: z.array(z.tuple([z.string(), z.string()])).default([]), // [eticheta, valoarea]
     docs: z.array(z.tuple([z.string(), z.string()])).default([]),  // [eticheta, /fise/fisier.pdf]
+    faq: z.array(z.tuple([z.string(), z.string()])).default([]),   // [întrebarea, răspunsul]; apar la finalul paginii și în Google
     price: z.string().optional(),                // ex. „de la 120 lei"; lipsă = nu apare
     seoTitle: z.string().optional(),             // titlul din Google (fără numele firmei); lipsă = name
     seoDescription: z.string().optional(),       // textul de sub titlu în Google; lipsă = summary
