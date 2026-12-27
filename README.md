@@ -42,3 +42,7 @@ Descrierea produsului.
 ```
 
 `draft: true` ascunde produsul.
+
+## Formularul de cerere ofertă
+
+Pe fiecare pagină de produs (`src/components/QuoteForm.astro`). Trimite la `/api/oferta` (`worker/index.js`), care trimite emailul prin Cloudflare Email Service către `sdlsalesgroup@gmail.com` (legătura `send_email` din `wrangler.jsonc`), de pe `formular@sdlsales.ro`. Domeniul trebuie activat o dată pentru trimitere: Cloudflare > Email Service > Email Sending > sdlsales.ro.

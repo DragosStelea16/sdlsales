@@ -1,12 +1,15 @@
 ---
 import { SITE } from '../site';
-interface Props { product?: string }
-const { product } = Astro.props;
+// quoteHref: dacă e dat, primul buton duce la formularul de cerere ofertă în loc de email.
+interface Props { product?: string; quoteHref?: string }
+const { product, quoteHref } = Astro.props;
 const subject = encodeURIComponent(product ? `Cerere ofertă: ${product}` : `Cerere ofertă ${SITE.brand}`);
 const waText = encodeURIComponent(product ? `Bună ziua, aș dori informații despre ${product}.` : 'Bună ziua, aș dori informații despre produsele voastre.');
 ---
 <div class="actions">
-  <a class="btn" href={`mailto:${SITE.email}?subject=${subject}`}>Cere ofertă pe email</a>
+  {quoteHref
+    ? <a class="btn" href={quoteHref}>Cere ofertă</a>
+    : <a class="btn" href={`mailto:${SITE.email}?subject=${subject}`}>Cere ofertă pe email</a>}
   {SITE.whatsapp && <a class="btn ghost" href={`https://wa.me/${SITE.whatsapp}?text=${waText}`} rel="noopener">WhatsApp</a>}
   {SITE.phone && <a class="btn ghost" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>}
 </div>
